@@ -119,3 +119,9 @@ CREATE OR REPLACE TABLE moea_macro_monthly (
     inv_ratio_29 DOUBLE,
     inv_ratio_c DOUBLE
 );
+
+-- Single-row run parameters (planning snapshot date and MRP horizon) so views never hard-code dates.
+CREATE OR REPLACE TABLE erp_run_params (
+    as_of_date DATE NOT NULL,
+    horizon_weeks INTEGER NOT NULL
+);

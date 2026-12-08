@@ -49,12 +49,12 @@ Every number quoted in Phase 3–4 deliverables **must** read programmatically f
 - **MRP & Action Queue:**
   - `34/60` components hit projected stockout within 16 weeks without new/expedited orders.
   - **`102` ERP Action Messages:** `52 PAST_DUE_NEW_PO`, `20 PUSH_OUT`, `16 PULL_IN_EXPEDITE`, `12 NEW_PO_RELEASE`, `2 CANCEL_PO` (stale ECO phase-out POs).
-  - Planned 16-week spend = `NT$31.94M`, of which **MOQ / order-multiple rounding accounts for `43.32%` (`NT$13.83M`)**.
+  - Planned 16-week spend = `NT$31.94M`, of which **MOQ / order-multiple overbuy = `NT$3.78M` (`11.85%`)**, measured as planned spend minus a lot-for-lot shadow plan. *(Corrected 2026-12-08: the earlier `43.32%` / `NT$13.83M` summed per-order rounding and double-counted overhang consumed by later weeks.)* The `52 PAST_DUE_NEW_PO` messages span 19 parts (one per planned order).
 - **Clear-to-Build (CTB / 齊料率 — 3 Allocation Rules, Zero Extra Spend):**
-  - `fifo` (chronological booking order): `51.22%` full-CTB WOs · `51.60%` revenue CTB · `43.66%` Tier-1 CTB · `NT$104.75M` unlocked.
+  - `fifo` (booking-arrival order — `wo_id` is a random permutation within each due week, independent of priority): `51.22%` full-CTB WOs · `51.60%` revenue CTB · `43.66%` Tier-1 CTB · `NT$104.75M` unlocked.
   - `tier1_priority` (sales priority): `51.83%` full-CTB · `52.55%` revenue CTB · **`52.22%` Tier-1 CTB (+8.56 pp)** · `NT$106.69M` (`+NT$1.94M`).
   - `bottleneck_throughput` (Theory of Constraints — revenue per gating IC): **`52.44%` full-CTB · `53.22%` revenue CTB · `51.57%` Tier-1 CTB · `NT$108.04M` (`+NT$3.29M` unlocked with zero extra spend)**.
-  - Under TOC allocation, **4 gating ICs** (`RM-IC-002`, `RM-IC-005`, `RM-IC-001`, `RM-IC-006`) account for **100%** of primary-blocked revenue (`RM-IC-002` alone = 50.6%), with **`5.25×–12.77×` blocked revenue unlocked per NT$1 of expedited material** (`12_ctb_gating_parts_toc.csv`). `RM-IC-007` is short but is never the *primary* gate (0 WOs), so do not list it as a gating IC.
+  - Under TOC allocation, **4 gating ICs** (`RM-IC-002`, `RM-IC-005`, `RM-IC-001`, `RM-IC-006`) account for **100%** of primary-blocked revenue (`RM-IC-002` alone = 50.6%), with **`11.39×–18.66×` primary-blocked revenue per NT$1 of expediting that part on the WOs it primarily gates** (`12_ctb_gating_parts_toc.csv`, `primary_expedite_cost_ntd`). Upper bound: WOs short on several parts also need secondary parts expedited. *(Corrected 2026-12-08: previous `5.25×–12.77×` divided primary-only revenue by all-WO expedite cost.)* `RM-IC-007` is short but is never the *primary* gate (0 WOs), so do not list it as a gating IC.
 - **Supplier OTD & Safety Stock Decomposition:**
   - Overall empirical OTD = **`76.97%`**, with **5 Critical suppliers** (US/EU/KR long-LT IC vendors).
   - Total 95%-service empirical safety stock = `NT$9.89M`: demand-only SS is `NT$2.92M` (**29.6%**), while **supplier lead-time unreliability alone imposes `NT$6.96M` (`70.42%`) of the safety-stock burden**.
@@ -116,10 +116,11 @@ Source: `summary_kpis.json → simulation_comparison` / `18_policy_simulation_su
    - Terminology: `齊套率` is mainland-China usage; Taiwan 生管 typically says **`齊料率`** (or `備料齊料`). ✅ This doc and the `ctb_allocator.py` docstring (`工單齊料率`) now use 齊料率; ⏳ Phase 4 dashboard labels must use the same term — confirm with a Taiwan practitioner if possible. Others (`生管`, `物控`, `缺料預警`, `呆滯料`, `提前交貨 Pull-in`, `展延交期 Push-out`, `存貨率`) are fine.
 2. **Edge-case & methodology review:**
    - ✅ `simulator.py` stress shock corrected; P3/P4 trade-off and seed robustness documented (§3.1–3.3); assumptions disclosed (§4).
-   - ⏳ Review `mrp_engine.py` lot-sizing / MOQ excess calculation and `ctb_allocator.py` TOC scoring tie-breaks.
+   - ✅ `mrp_engine.py`: lot-for-lot + MOQ/order-multiple sizing is correct and balance invariants hold. **Fixed** MOQ-excess metric (now incremental vs. lot-for-lot shadow plan, §3) and pull-in logic (only POs needed to cover a projected negative balance get a message; recommended week = first week that PO is actually needed, e.g. `RM-IC-002`'s 2nd PO → W4 not W1). Known simplification: safety stock is only restored in weeks with gross demand.
+   - ✅ `ctb_allocator.py` TOC: tie-breaks are deterministic (score → priority rank → price → `wo_id`). The score `price / Σ qty_per of scarce parts` mixes units across parts; a units-consistent alternative (`price / max(qty_per / scarce pool)`) was tested and unlocked **less** revenue (NT$107.03M vs NT$108.04M), so the current heuristic is kept and should be described as a greedy within-week heuristic, not an optimum. Gating leverage denominator fixed (see §3).
    - ⏳ Sanity-check generator realism: 52 of 102 action messages are `PAST_DUE_NEW_PO` and 34/60 parts stock out within 16 weeks — defensible for a post-surge plant, but the README should explain why the snapshot is this stressed.
 3. **SQL review (`sql/01_schema_erp.sql` → `05_eo_aging.sql`):**
-   - ⏳ Confirm SQL style is interview-ready for Oracle/SQL screening (clear CTE names, clean window functions, zero ambiguous joins).
+   - ✅ Refactored: one recursive CTE (`vw_bom_paths`) feeds `vw_bom_exploded` and `vw_mrp_weekly_gross_req` (was duplicated); no `ORDER BY` inside views (consumers sort in `warehouse.py`); dates/horizon come from `erp_run_params` (no hard-coded `2026-09-28`); explicit table aliases and column lists (no `gr.*`); E&O reserve CASE computed once. **Fixed** `open_po_16w_qty`, which previously summed all open POs including those due beyond the 16-week horizon (affects `21_sql_supply_coverage.csv`). SQL ↔ Python reconciliation tests still pass exactly.
 
 ---
 

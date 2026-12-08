@@ -195,8 +195,8 @@
 
     const pol = state.data.ctb_policy_comparison.find((r) => r.policy === state.ctbPolicy);
     document.getElementById("takeaway-ctb").textContent = zh
-      ? `在完全相同庫存與在途 PO 下，TOC 瓶頸產出分貨可釋放 ${fmtM(k.ctb_toc_throughput.revenue_unlocked_ntd)}（較 FIFO 多 +${fmtM(k.ctb_toc_revenue_lift_ntd)}），僅 4 顆關鍵 IC 卡住 100% 主要缺料營收（每加急 1 元撬動 5.25–12.77 元營收）。目前檢視：${pol.policy}（齊料率 ${pol.revenue_ctb_rate_pct.toFixed(2)}%，Tier-1 ${pol.tier1_revenue_ctb_pct.toFixed(2)}%）。`
-      : `On the exact same supply pool, Theory-of-Constraints (TOC) allocation unlocks ${fmtM(k.ctb_toc_throughput.revenue_unlocked_ntd)} (+${fmtM(k.ctb_toc_revenue_lift_ntd)} vs. FIFO) with zero extra spend. Just 4 primary gating ICs drive 100% of primary blocked revenue (5.25×–12.77× leverage per NT$1 expedited). Viewing: ${pol.policy} (${pol.revenue_ctb_rate_pct.toFixed(2)}% revenue CTB, ${pol.tier1_revenue_ctb_pct.toFixed(2)}% Tier-1).`;
+      ? `在完全相同庫存與在途 PO 下，TOC 瓶頸產出分貨可釋放 ${fmtM(k.ctb_toc_throughput.revenue_unlocked_ntd)}（較 FIFO 多 +${fmtM(k.ctb_toc_revenue_lift_ntd)}），僅 4 顆關鍵 IC 卡住 100% 主要缺料營收（每加急 1 元撬動 11.39–18.66 元營收）。目前檢視：${pol.policy}（齊料率 ${pol.revenue_ctb_rate_pct.toFixed(2)}%，Tier-1 ${pol.tier1_revenue_ctb_pct.toFixed(2)}%）。`
+      : `On the exact same supply pool, Theory-of-Constraints (TOC) allocation unlocks ${fmtM(k.ctb_toc_throughput.revenue_unlocked_ntd)} (+${fmtM(k.ctb_toc_revenue_lift_ntd)} vs. FIFO) with zero extra spend. Just 4 primary gating ICs drive 100% of primary blocked revenue (11.39×–18.66× leverage per NT$1 expedited). Viewing: ${pol.policy} (${pol.revenue_ctb_rate_pct.toFixed(2)}% revenue CTB, ${pol.tier1_revenue_ctb_pct.toFixed(2)}% Tier-1).`;
 
     document.getElementById("takeaway-mrp").textContent = zh
       ? `景氣急升後廠內 34/60 項料件在 16 週內將出現淨缺料，系統產生 ${k.mrp.total_action_messages} 筆行動訊息（含 2 筆應立即取消的舊世代 ECO PO 與 20 筆可展延 Push-out 釋放現金）。此外，MOQ 最小訂購量取整佔去 16 週計畫採購金額的 ${k.mrp.moq_excess_share_pct.toFixed(1)}%（${fmtM(k.mrp.moq_excess_spend_ntd)}）。`

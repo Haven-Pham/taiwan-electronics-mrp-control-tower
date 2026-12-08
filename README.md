@@ -14,7 +14,7 @@ In Taiwan's electronics and semiconductor-equipment supply chain, a single plann
 
 **What is real and what is assumed.** Monthly Taiwan export orders for electronic (`16362`) and ICT (`16361`) products through October 2026, and seasonally adjusted manufacturing production (`16367`) and inventory ratios (`16368`, `存貨率`) through September 2026, are **real official MOEA statistics**. The factory — a representative Northern Taiwan (Taoyuan–Hsinchu corridor) industrial-electronics sub-assembly plant with 6 finished goods, 12 sub-assemblies, 60 purchased components, 115 BOM edges, and 18 suppliers as of `2026-09-28` — is a **seeded, deterministic ERP model** whose demand is modulated by the real MOEA cycle. Results are therefore operational comparisons and sensitivities, not a specific company's ledger.
 
-**Summary of results.** On a 16-week order book of `NT$203.02M`, switching scarce-chip allocation from chronological FIFO to **Theory-of-Constraints (TOC) throughput per gating IC** unlocks **`+NT$3.29M`** in additional revenue (`51.60%` → `53.22%`, Tier-1 `+7.91 pp`) with zero extra spend. Just **4 primary gating ICs** drive 100% of primary blocked revenue (`5.25×–12.77×` revenue unlocked per NT$1 expedited). Across 2,193 historical POs (`76.97%` overall OTD), **supplier lead-time unreliability accounts for `70.42%` (`NT$6.96M`) of the `NT$9.89M` empirical safety-stock requirement**. Meanwhile, **`39.08%` (`NT$13.26M`)** of on-hand inventory is aged over 180 days (`NT$9.83M` reserve). Across 20 paired supply scenarios over 156 weeks, **Dynamic MRP + TOC (`P3`) maximises service** (`96.71%` baseline mean fill at `35.8 DIO`), whereas adding a **Supplier LT & MOQ programme (`P4`) consistently runs `2.72–2.83` fewer DIO days** across every stress scenario at a `0.39–0.65 pp` fill-rate trade-off.
+**Summary of results.** On a 16-week order book of `NT$203.02M`, switching scarce-chip allocation from chronological FIFO to **Theory-of-Constraints (TOC) throughput per gating IC** unlocks **`+NT$3.29M`** in additional revenue (`51.60%` → `53.22%`, Tier-1 `+7.91 pp`) with zero extra spend. Just **4 primary gating ICs** drive 100% of primary blocked revenue (`11.39×–18.66×` revenue unlocked per NT$1 expedited). Across 2,193 historical POs (`76.97%` overall OTD), **supplier lead-time unreliability accounts for `70.42%` (`NT$6.96M`) of the `NT$9.89M` empirical safety-stock requirement**. Meanwhile, **`39.08%` (`NT$13.26M`)** of on-hand inventory is aged over 180 days (`NT$9.83M` reserve). Across 20 paired supply scenarios over 156 weeks, **Dynamic MRP + TOC (`P3`) maximises service** (`96.71%` baseline mean fill at `35.8 DIO`), whereas adding a **Supplier LT & MOQ programme (`P4`) consistently runs `2.72–2.83` fewer DIO days** across every stress scenario at a `0.39–0.65 pp` fill-rate trade-off.
 
 ![Taiwan real MOEA electronics cycle](reports/figures/01_moea_electronics_cycle.png)
 
@@ -38,7 +38,7 @@ In Taiwan's electronics and semiconductor-equipment supply chain, a single plann
 
 **Taiwan's real electronics cycle swings sharply between E&O gluts and shortage crunches.** In 2023, Industry 26 (Electronic Components) inventory ratio averaged **86.7%** (vs. 58.7% in 2021) and Industry 27 averaged **85.5%**. In the 2024–2026 surge, electronics export orders more than doubled (US$15.8B/mo in 2023 → US$39.8B/mo in 2026 Jan–Oct, hitting a record **US$53.9B** in Oct 2026), Industry 27 production rose **3.4×** (`108.4` → `373.3`), and its inventory ratio dropped to **45.6%**. *Watch signal:* in September 2026, Industry 27 production fell **−22.6% MoM** (`384.33` → `297.42`) while its inventory ratio ticked up from **47.86% → 53.67%** — one month is not a confirmed downturn, but it is the exact inflection signal planners track to avoid getting caught over-ordered again.
 
-**Post-surge MRP triggers 102 action messages, and MOQ rounding consumes 43.3% of planned spend.** Because the `2026-09-28` snapshot sits at the tail of a steep order surge, `34/60` components project a stockout within 16 weeks without new/expedited orders (`52 PAST_DUE_NEW_PO`, `16 PULL_IN_EXPEDITE`, `12 NEW_PO_RELEASE`), alongside `20 PUSH_OUT` deferrals and `2 CANCEL_PO` orders on ECO phase-out items. Of `NT$31.94M` in planned 16-week spend, **`NT$13.83M` (`43.32%`)** is structural MOQ and lot-multiple excess.
+**Post-surge MRP triggers 102 action messages, and MOQ overbuy adds 11.85% to planned spend.** Because the `2026-09-28` snapshot sits at the tail of a steep order surge, `34/60` components project a stockout within 16 weeks without new/expedited orders (`52 PAST_DUE_NEW_PO`, `16 PULL_IN_EXPEDITE`, `12 NEW_PO_RELEASE`), alongside `20 PUSH_OUT` deferrals and `2 CANCEL_PO` orders on ECO phase-out items. Of `NT$31.94M` in planned 16-week spend, **`NT$3.78M` (`11.85%`)** is pure MOQ / order-multiple overbuy — the extra spend versus ordering exactly the net requirement (lot-for-lot); 19 parts carry the `52` past-due planned orders.
 
 **Changing allocation alone unlocks `+NT$3.29M`; 4 gating ICs control 100% of primary blocked revenue.**
 
@@ -48,7 +48,7 @@ In Taiwan's electronics and semiconductor-equipment supply chain, a single plann
 | `tier1_priority` (sales rule) | 51.83% | 52.55% | **52.22%** | NT$106.69M | +NT$1.94M |
 | `bottleneck_throughput` (TOC) | **52.44%** | **53.22%** | 51.57% | **NT$108.04M** | **+NT$3.29M** |
 
-Under TOC allocation, **4 primary gating ICs** (`RM-IC-002` 50.6%, `RM-IC-005`, `RM-IC-001`, `RM-IC-006`) drive 100% of primary blocked revenue (`5.25×–12.77×` blocked revenue unlocked per NT$1 of expedited material).
+Under TOC allocation, **4 primary gating ICs** (`RM-IC-002` 50.6%, `RM-IC-005`, `RM-IC-001`, `RM-IC-006`) drive 100% of primary blocked revenue (`11.39×–18.66×` blocked revenue per NT$1 of expediting each part on the WOs it primarily gates — an upper bound, since multi-short WOs also need their secondary parts).
 
 ![CTB gating parts and allocation comparison](reports/figures/03_ctb_gating_pareto.png)
 
@@ -76,7 +76,7 @@ In single-seed `2026` baseline, `P3` lifts fill from `92.86%` (`P1`) → `98.37%
 
 | Finding | Decision it informs |
 |---|---|
-| 4 gating ICs drive 100% of primary blocked revenue (`5.25×–12.77×` leverage) | Escalate and expedite `RM-IC-002`, `RM-IC-005`, `RM-IC-001`, `RM-IC-006` first rather than blanket expediting |
+| 4 gating ICs drive 100% of primary blocked revenue (`11.39×–18.66×` leverage) | Escalate and expedite `RM-IC-002`, `RM-IC-005`, `RM-IC-001`, `RM-IC-006` first rather than blanket expediting |
 | TOC allocation unlocks `+NT$3.29M` with zero extra spend | Replace chronological FIFO with throughput-per-bottleneck-IC allocation when shared ICs tighten |
 | 70.4% of safety stock (`NT$6.96M`) is supplier LT penalty | Target lead-time variance reduction and VMI/consignment on the 5 Critical IC suppliers before adding warehouse space |
 | 2 stale ECO POs + cross-BOM sub + MOQ overhang = `NT$1.51M+` | Freeze/cancel `RM-ECO-001` & `RM-ECO-005` open POs immediately; qualify `RM-ECO-003 → RM-IC-011`; renegotiate passive MOQs |

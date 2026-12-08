@@ -98,6 +98,27 @@ def explode_work_orders_to_rm(
     return exploded
 
 
+def _lot_for_lot_planned_qty(
+    gross: list[float],
+    sched: list[float],
+    beg_oh: float,
+    ss_qty: float,
+    phase_out: bool,
+) -> float:
+    """Total planned-receipt qty if the same netting logic ordered exactly the net requirement (no MOQ/multiple)."""
+    running = beg_oh
+    total = 0.0
+    for g, sr in zip(gross, sched):
+        pab_before = running + sr - g
+        net_req = max(0.0, ss_qty - pab_before) if (g > 0 or pab_before < 0) else 0.0
+        if phase_out:
+            net_req = max(0.0, -pab_before)
+        planned = float(math.ceil(net_req - 1e-9)) if net_req > 1e-6 else 0.0
+        total += planned
+        running = pab_before + planned
+    return total
+
+
 def run_time_phased_mrp(
     erp: ERPDataset,
     horizon_weeks: int = HORIZON_WEEKS,
@@ -170,7 +191,7 @@ def run_time_phased_mrp(
         running_oh = beg_oh_real
         total_net_req = 0.0
         total_planned_qty = 0.0
-        total_moq_excess_qty = 0.0
+        total_rounding_qty = 0.0
         shortage_weeks_before_plan = 0
 
         for w in range(1, horizon_weeks + 1):
@@ -188,11 +209,11 @@ def run_time_phased_mrp(
             if net_req > 1e-6:
                 raw_order = max(float(moq), net_req)
                 planned_rcpt = float(math.ceil(raw_order / mult) * mult)
-                moq_excess = max(0.0, planned_rcpt - net_req)
+                moq_excess = max(0.0, planned_rcpt - net_req)  # order-level rounding (partly consumed by later weeks)
                 release_wk = w - std_lt
                 total_net_req += net_req
                 total_planned_qty += planned_rcpt
-                total_moq_excess_qty += moq_excess
+                total_rounding_qty += moq_excess
 
                 if release_wk <= 4:
                     action_type = "PAST_DUE_NEW_PO" if release_wk < 1 else "NEW_PO_RELEASE"
@@ -236,14 +257,24 @@ def run_time_phased_mrp(
                     "net_req": round(net_req, 4),
                     "planned_order_receipt": round(planned_rcpt, 4),
                     "planned_release_week": release_wk,
-                    "moq_excess_qty": round(moq_excess, 4),
+                    "order_rounding_qty": round(moq_excess, 4),
                     "ending_oh": round(end_oh, 4),
                 }
             )
             running_oh = end_oh
 
+        # True MOQ-driven excess = extra planned qty vs. ordering exactly the net requirement (lot-for-lot).
+        # Summing per-order rounding would double count overhang that later weeks' demand consumes.
+        gross_list = [float(weekly_gross.get((rm_id, w), 0.0)) for w in range(1, horizon_weeks + 1)]
+        sched_list = [float(sched_map.get((rm_id, w), 0.0)) for w in range(1, horizon_weeks + 1)]
+        l4l_qty = _lot_for_lot_planned_qty(gross_list, sched_list, beg_oh_real, ss_qty, lifecycle == "ECO_PhaseOut")
+        total_moq_excess_qty = max(0.0, total_planned_qty - l4l_qty)
+
         # Open PO rescheduling / cancellation messages
         item_open_pos = open_pos[open_pos["item_id"] == rm_id].sort_values("due_week")
+        # Projected balance with no planned orders, updated as POs are pulled in, so that only POs
+        # actually needed to cover a stockout before their due week get a pull-in message.
+        pab_live = list(pab_no_plan)
         for _, po in item_open_pos.iterrows():
             dw = int(po["due_week"])
             q = float(po["order_qty"])
@@ -265,11 +296,16 @@ def run_time_phased_mrp(
                         "reason": f"ECO Phase-Out item already covered by on-hand ({beg_oh_real:.0f} >= {total_gross_h:.0f})",
                     }
                 )
-            elif first_shortage_week is not None and dw > first_shortage_week:
+            elif first_shortage_week is not None and dw > first_shortage_week and any(
+                pab_live[w - 1] < 0 for w in range(1, min(dw, horizon_weeks + 1))
+            ):
+                need_wk = next(w for w in range(1, min(dw, horizon_weeks + 1)) if pab_live[w - 1] < 0)
+                for w in range(need_wk, min(dw, horizon_weeks + 1)):
+                    pab_live[w - 1] += q
                 action_rows.append(
                     {
                         "action_type": "PULL_IN_EXPEDITE",
-                        "urgency": "Critical" if first_shortage_week <= 4 else "High",
+                        "urgency": "Critical" if need_wk <= 4 else "High",
                         "item_id": rm_id,
                         "item_name": rm["item_name"],
                         "commodity": rm["commodity"],
@@ -278,8 +314,8 @@ def run_time_phased_mrp(
                         "qty": q,
                         "value_ntd": round(val, 2),
                         "current_week": dw,
-                        "recommended_week": first_shortage_week,
-                        "reason": f"Projected stockout in W{first_shortage_week}; pull in PO by {dw - first_shortage_week} week(s)",
+                        "recommended_week": need_wk,
+                        "reason": f"Projected stockout in W{need_wk}; pull in PO by {dw - need_wk} week(s)",
                     }
                 )
             elif dw <= horizon_weeks:
@@ -328,6 +364,8 @@ def run_time_phased_mrp(
                 "shortage_weeks_no_plan": shortage_weeks_before_plan,
                 "total_net_req_qty": round(total_net_req, 2),
                 "total_planned_order_qty": round(total_planned_qty, 2),
+                "order_rounding_qty": round(total_rounding_qty, 2),
+                "lot_for_lot_planned_qty": round(l4l_qty, 2),
                 "moq_excess_qty": round(total_moq_excess_qty, 2),
                 "moq_excess_value_ntd": round(total_moq_excess_qty * unit_cost, 2),
                 "planned_spend_ntd": round(total_planned_qty * unit_cost, 2),

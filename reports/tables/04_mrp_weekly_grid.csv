@@ -1,4 +1,4 @@
-item_id,commodity,supplier_id,week,beginning_oh,gross_req,scheduled_receipts,pab_before_planned,safety_stock,net_req,planned_order_receipt,planned_release_week,moq_excess_qty,ending_oh
+item_id,commodity,supplier_id,week,beginning_oh,gross_req,scheduled_receipts,pab_before_planned,safety_stock,net_req,planned_order_receipt,planned_release_week,order_rounding_qty,ending_oh
 RM-IC-001,IC,SUP-US-01,1,116.0,162.1959,0.0,-46.1959,240.42,286.6159,300.0,-13.0,13.3841,253.8041
 RM-IC-001,IC,SUP-US-01,2,253.8041,76.5075,0.0,177.2966,240.42,63.1234,100.0,-12.0,36.8766,277.2966
 RM-IC-001,IC,SUP-US-01,3,277.2966,81.608,0.0,195.6886,240.42,44.7314,100.0,-11.0,55.2686,295.6886

@@ -188,3 +188,17 @@ def test_ic_lt_shock_hits_every_policy(erp):
     base = stress[stress["scenario"] == "Baseline_MOEA_Cycle"].set_index("policy")
     shock = stress[stress["scenario"] == "IC_LeadTime_Shock_Plus3w"].set_index("policy")
     assert (shock["revenue_fill_rate_pct"] < base["revenue_fill_rate_pct"] - 2.0).all()
+
+
+def test_moq_excess_is_incremental_vs_lot_for_lot(erp):
+    """MOQ excess = planned qty above lot-for-lot, never the double-counted sum of per-order rounding."""
+    _, actions, summary = run_time_phased_mrp(erp)
+    assert np.allclose(
+        summary["moq_excess_qty"],
+        (summary["total_planned_order_qty"] - summary["lot_for_lot_planned_qty"]).clip(lower=0.0),
+        atol=0.05,
+    )
+    assert (summary["moq_excess_qty"] <= summary["order_rounding_qty"] + 1e-6).all()
+
+    pulls = actions[actions["action_type"] == "PULL_IN_EXPEDITE"]
+    assert (pulls["recommended_week"] < pulls["current_week"]).all()

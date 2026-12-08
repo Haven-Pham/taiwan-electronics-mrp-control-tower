@@ -40,8 +40,8 @@
       "CANCEL_PO": 2
     },
     "total_planned_spend_ntd": 31935500.0,
-    "moq_excess_spend_ntd": 13834816.19,
-    "moq_excess_share_pct": 43.32
+    "moq_excess_spend_ntd": 3782854.0,
+    "moq_excess_share_pct": 11.85
   },
   "ctb_fifo": {
     "policy": "fifo",

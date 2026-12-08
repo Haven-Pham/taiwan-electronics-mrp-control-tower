@@ -137,6 +137,7 @@ def run_ctb_allocation(
                             "short_wo_units": short_units,
                             "blocked_revenue_ntd": round(rev_blocked, 2),
                             "expedite_material_cost_ntd": round(short_rm * item_cost[rm_id], 2),
+                            "primary_expedite_cost_ntd": round(short_rm * item_cost[rm_id], 2) if rank_idx == 0 else 0.0,
                         }
                     )
 
@@ -179,6 +180,7 @@ def run_ctb_allocation(
                     lambda s: float(s[g_df.loc[s.index, "is_primary_gating"] == 1].sum()),
                 ),
                 expedite_material_cost_ntd=("expedite_material_cost_ntd", "sum"),
+                primary_expedite_cost_ntd=("primary_expedite_cost_ntd", "sum"),
             )
             .sort_values("primary_blocked_revenue_ntd", ascending=False)
             .reset_index(drop=True)
@@ -186,9 +188,11 @@ def run_ctb_allocation(
         gating_pareto["item_name"] = gating_pareto["rm_item_id"].map(item_names)
         gating_pareto["commodity"] = gating_pareto["rm_item_id"].map(item_comm)
         gating_pareto["supplier_id"] = gating_pareto["rm_item_id"].map(item_sup)
+        # Like-for-like: primary-blocked revenue per NT$ of expediting this part on the WOs it primarily gates.
+        # Upper bound: a WO short on several parts also needs its secondary parts expedited.
         gating_pareto["revenue_per_ntd_expedite"] = (
             gating_pareto["primary_blocked_revenue_ntd"]
-            / gating_pareto["expedite_material_cost_ntd"].clip(lower=1.0)
+            / gating_pareto["primary_expedite_cost_ntd"].clip(lower=1.0)
         ).round(2)
         total_prim = gating_pareto["primary_blocked_revenue_ntd"].sum()
         gating_pareto["cum_primary_rev_share_pct"] = (
@@ -208,6 +212,7 @@ def run_ctb_allocation(
                 "total_blocked_revenue_ntd",
                 "primary_blocked_revenue_ntd",
                 "expedite_material_cost_ntd",
+                "primary_expedite_cost_ntd",
                 "revenue_per_ntd_expedite",
                 "cum_primary_rev_share_pct",
             ]

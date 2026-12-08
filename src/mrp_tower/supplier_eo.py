@@ -203,7 +203,7 @@ def analyze_eo_inventory(erp: ERPDataset) -> tuple[pd.DataFrame, pd.DataFrame, p
         return ">365d (Obsolete Risk)"
 
     lots["aging_bucket"] = lots["age_days"].map(_bucket)
-    # Standard Taiwan electronics E&O reserve policy (呆滯料提列): 0% (<90d), 10% (91-180d), 50% (181-365d), 100% (>365d or ECO >180d)
+    # Standard Taiwan electronics E&O reserve policy (呆滯料提列): 0% (<=90d), 10% (91-180d), 50% (181-365d), 100% (>365d); ECO phase-out 85% (181-365d)
     def _reserve_rate(row: pd.Series) -> float:
         if row["lifecycle_status"] == "ECO_PhaseOut" and row["age_days"] > 180:
             return 0.85 if row["age_days"] <= 365 else 1.00

@@ -79,7 +79,7 @@ display(Image(filename=str(FIGURES / "01_moea_electronics_cycle.png")))
 
 Using both Python (`mrp_engine.py`) and DuckDB Recursive CTE SQL (`sql/02_mrp_explosion.sql`), all 164 open work orders (`NT$203.02M` over 16 weeks) are exploded across the 3-level BOM with 1-week sub-assembly lead-time offsetting.
 
-Because the snapshot captures a post-surge plant (after 2025–2026 order acceleration), **34 of 60 components** project a stockout within 16 weeks without expediting or releasing new POs, generating **102 ERP action messages** (including **2 `CANCEL_PO`** orders on ECO phase-out parts and **20 `PUSH_OUT`** deferrals). MOQ and order-multiple rounding account for **43.32%** (`NT$13.83M`) of planned 16-week spend.
+Because the snapshot captures a post-surge plant (after 2025–2026 order acceleration), **34 of 60 components** project a stockout within 16 weeks without expediting or releasing new POs, generating **102 ERP action messages** (including **2 `CANCEL_PO`** orders on ECO phase-out parts and **20 `PUSH_OUT`** deferrals). MOQ and order-multiple overbuy (extra spend vs. a lot-for-lot plan) accounts for **11.85%** (`NT$3.78M`) of planned 16-week spend.
         """
     )
 
@@ -110,7 +110,7 @@ Before spending NT$1 on air-freight expediting, planners control **how scarce sh
 - **Tier-1 Sales Priority:** lifts Tier-1 CTB to **`52.22%` (+8.56 pp)** and unlocks `+NT$1.94M`.
 - **TOC Bottleneck Throughput (revenue per constrained IC):** lifts total unlocked revenue by **`+NT$3.29M`** (`53.22%` revenue CTB, `51.57%` Tier-1 CTB) with **zero extra spend**.
 
-Under TOC allocation, **4 primary gating ICs** (`RM-IC-002`, `RM-IC-005`, `RM-IC-001`, `RM-IC-006`) drive **100%** of primary blocked revenue, offering **`5.25×–12.77×`** revenue unlocked per NT$1 of expedited material.
+Under TOC allocation, **4 primary gating ICs** (`RM-IC-002`, `RM-IC-005`, `RM-IC-001`, `RM-IC-006`) drive **100%** of primary blocked revenue, offering **`11.39×–18.66×`** primary-blocked revenue per NT$1 of expediting each part on the WOs it primarily gates (an upper bound, since multi-short WOs also need secondary parts).
         """
     )
 
