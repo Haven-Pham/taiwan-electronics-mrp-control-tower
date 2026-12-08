@@ -103,3 +103,9 @@ a { color: var(--accent); }
 @media (max-width: 860px) {
   .grid.two, .grid.three { grid-template-columns: 1fr; }
 }
+table.compact { font-size: 12px; }
+table.compact th, table.compact td { padding: 6px 6px; }
+table.wrap-head th { white-space: normal; vertical-align: bottom; line-height: 1.25; }
+td.wrap { white-space: normal; }
+td.wrap.reason { min-width: 260px; }
+.ci { font-size: 0.82em; color: var(--soft, #64748b); font-weight: 400; }

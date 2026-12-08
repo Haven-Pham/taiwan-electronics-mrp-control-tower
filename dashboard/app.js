@@ -265,7 +265,7 @@
   }
 
   function svgHBar(elId, items, valFmt) {
-    const W = 540, rowH = 34, pad = { t: 10, r: 92, b: 14, l: 155 };
+    const W = 540, rowH = 34, pad = { t: 10, r: 132, b: 14, l: 155 };
     const H = pad.t + pad.b + items.length * rowH;
     const iw = W - pad.l - pad.r;
     const maxV = Math.max(...items.map((d) => d.value), 1);
@@ -394,7 +394,8 @@
     if (state.woStatus !== "ALL") wos = wos.filter((w) => w.ctb_status === state.woStatus);
     document.getElementById("wo-table-title").textContent =
       (state.lang === "zh" ? "工單齊料明細 — " : "Work-Order CTB Queue — ") +
-      `${labels[state.ctbPolicy]} (${wos.length} WOs)`;
+      `${labels[state.ctbPolicy]} (${wos.length} WOs` +
+      (wos.length > 80 ? (state.lang === "zh" ? "，顯示前 80 筆)" : ", showing first 80)") : ")");
 
     const badge = (st) =>
       st === "Full_CTB" ? '<span class="badge ok">Full</span>' : st === "Partial_CTB" ? '<span class="badge warn">Partial</span>' : '<span class="badge crit">Blocked</span>';
@@ -464,7 +465,7 @@
           <td class="left"><strong>${a.action_type}</strong></td><td>${uBadge(a.urgency)}</td>
           <td class="left">${a.item_id}</td><td>${a.commodity}</td><td class="left">${a.supplier_id}</td>
           <td class="left">${a.po_id}</td><td>${fmtInt(a.qty)}</td><td>${fmtInt(a.value_ntd)}</td>
-          <td class="left">${a.reason}</td>
+          <td class="left wrap reason">${a.reason}</td>
         </tr>`).join("")}</tbody>
       </table>`;
   }
@@ -618,17 +619,17 @@
 
     const rob = state.data.seed_robustness;
     document.getElementById("table-robust").innerHTML = `
-      <table>
+      <table class="compact wrap-head">
         <thead><tr>
           <th class="left">Scenario (n=20)</th><th>P3 Fill</th><th>P4 Fill</th><th>P4−P3 Fill [95% CI]</th>
           <th>P3 DIO</th><th>P4 DIO</th><th>P4−P3 DIO [95% CI]</th>
         </tr></thead>
         <tbody>${rob.map((r) => `<tr style="${r.scenario === state.scenario ? "background:var(--takeaway);font-weight:700;" : ""}">
-          <td class="left">${r.scenario}</td>
+          <td class="left wrap">${r.scenario.replace(/_/g, " ")}</td>
           <td>${r.p3_fill_mean_pct.toFixed(2)}%</td><td>${r.p4_fill_mean_pct.toFixed(2)}%</td>
-          <td>${r.p4_minus_p3_fill_pp_mean.toFixed(2)} [${r.p4_minus_p3_fill_pp_ci95_low.toFixed(2)}, ${r.p4_minus_p3_fill_pp_ci95_high.toFixed(2)}]</td>
+          <td>${r.p4_minus_p3_fill_pp_mean.toFixed(2)} pp<br><span class="ci">[${r.p4_minus_p3_fill_pp_ci95_low.toFixed(2)}, ${r.p4_minus_p3_fill_pp_ci95_high.toFixed(2)}]</span></td>
           <td>${r.p3_dio_mean.toFixed(1)}d</td><td>${r.p4_dio_mean.toFixed(1)}d</td>
-          <td>${r.p4_minus_p3_dio_mean.toFixed(2)} [${r.p4_minus_p3_dio_ci95_low.toFixed(2)}, ${r.p4_minus_p3_dio_ci95_high.toFixed(2)}]</td>
+          <td>${r.p4_minus_p3_dio_mean.toFixed(2)}d<br><span class="ci">[${r.p4_minus_p3_dio_ci95_low.toFixed(2)}, ${r.p4_minus_p3_dio_ci95_high.toFixed(2)}]</span></td>
         </tr>`).join("")}</tbody>
       </table>`;
 
