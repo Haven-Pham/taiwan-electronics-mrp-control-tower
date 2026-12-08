@@ -1,0 +1,5 @@
+regime,months_orders,months_inventory,avg_eo_elec_usd_m,avg_eo_ict_usd_m,avg_prod_26,avg_prod_27,avg_inv_ratio_26_pct,peak_inv_ratio_26_pct,avg_inv_ratio_27_pct,min_inv_ratio_27_pct,avg_inv_ratio_c_pct
+2019-2020 Pre-Boom Baseline,24,24,12096.1,12885.2,75.7,85.9,53.2,72.9,70.9,57.1,75.3
+2021-2022 Bullwhip Build-up,24,24,17957.2,15960.0,100.4,104.1,69.1,94.4,74.5,61.6,78.7
+2023 Destocking & E&O Crunch,12,12,15816.8,13835.1,83.2,108.4,86.7,115.1,85.5,69.4,94.1
+2024-2026 AI & Electronics Surge,34,33,26494.4,21873.4,121.5,237.9,69.1,88.4,61.5,35.7,82.9

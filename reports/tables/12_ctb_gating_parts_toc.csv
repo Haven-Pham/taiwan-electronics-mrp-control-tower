@@ -1,0 +1,6 @@
+rm_item_id,affected_wos,primary_gating_wos,earliest_short_week,total_short_rm_qty,total_blocked_revenue_ntd,primary_blocked_revenue_ntd,expedite_material_cost_ntd,item_name,commodity,supplier_id,revenue_per_ntd_expedite,cum_primary_rev_share_pct
+RM-IC-002,56,38,3,2597.7,76524000.0,48092000.0,3766620.48,Isolated Gate Driver IC (隔離閘極驅動IC),IC,SUP-US-02,12.77,50.63
+RM-IC-005,19,12,3,1424.8500000000001,29140000.0,19700000.0,1595866.03,650V GaN Power FET (氮化鎵功率電晶體),IC,SUP-JP-01,12.34,71.38
+RM-IC-001,29,13,2,515.47,39336000.0,17320000.0,3299118.72,Industrial FPGA SoC XQ-700 (關鍵FPGA晶片),IC,SUP-US-01,5.25,89.61
+RM-IC-006,15,15,3,507.57,9867000.0,9867000.0,852725.3300000001,24-bit Precision ADC Sensor IC (高精度ADC),IC,SUP-EU-01,11.57,100.0
+RM-IC-007,2,0,3,23.200000000000003,1896000.0,0.0,29220.29,EtherCAT Slave Controller ASIC (通訊ASIC),IC,SUP-EU-01,0.0,100.0

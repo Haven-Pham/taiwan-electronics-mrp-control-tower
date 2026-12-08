@@ -1,0 +1,79 @@
+item_id,item_name,item_type,bom_level,commodity,supplier_id,unit_cost_ntd,selling_price_ntd,std_lt_weeks,moq,order_multiple,safety_stock_weeks,lifecycle_status,base_weekly_demand,demand_driver
+FG-IPC-800,Edge AI Industrial PC (邊緣AI工業電腦),FG,0,ICT,INTERNAL-TYN,35301.58,68000.0,1,1,1,1.0,Active,28,ict
+FG-PWR-400,Semi-Equip Power Module (半導體電源模組),FG,0,ELEC,INTERNAL-TYN,23576.66,52000.0,1,1,1,1.0,Active,34,elec
+FG-CTL-300,Wafer Motion Controller (晶圓運動控制器),FG,0,ELEC,INTERNAL-TYN,52935.1,84000.0,1,1,1,1.0,Active,18,elec
+FG-IO-200,EtherCAT I/O Gateway (智慧工廠閘道器),FG,0,ICT,INTERNAL-TYN,12710.24,24000.0,1,1,1,1.0,Active,48,ict
+FG-SEN-150,Thermal-Vibration Sensor Hub (精密感測模組),FG,0,ELEC,INTERNAL-TYN,8255.96,19500.0,1,1,1,1.0,Active,42,elec
+FG-LEG-100,Legacy Gen-2 PLC Unit (舊世代PLC模組),FG,0,LEGACY,INTERNAL-TYN,6000.66,28000.0,1,1,1,1.0,ECO_PhaseOut,14,legacy
+SA-CPU-MAIN,AI Compute Mainboard PCBA (AI主機板),SA,1,PCBA,INTERNAL-TYN,19729.61,0.0,1,10,5,1.0,Active,0,derived
+SA-PWR-STG,High-Efficiency GaN Power Stage (電源功率板),SA,1,PCBA,INTERNAL-TYN,14592.03,0.0,1,10,5,1.0,Active,0,derived
+SA-MOT-DRV,6-Axis Motion Servo Board (六軸驅動板),SA,1,PCBA,INTERNAL-TYN,18438.99,0.0,1,10,5,1.0,Active,0,derived
+SA-NET-IO,Industrial EtherCAT IO Board (工業通訊板),SA,1,PCBA,INTERNAL-TYN,6101.67,0.0,1,10,5,1.0,Active,0,derived
+SA-SEN-AFE,Precision Analog Front-End Board (類比感測板),SA,1,PCBA,INTERNAL-TYN,5825.84,0.0,1,10,5,1.0,Active,0,derived
+SA-THM-MOD,Vapor-Chamber Thermal Module (均溫散熱模組),SA,1,MECH_SUB,INTERNAL-TYN,2337.89,0.0,1,10,5,1.0,Active,0,derived
+SA-ENC-ALU,CNC Shielded Enclosure Kit (鋁合金機殼組),SA,1,MECH_SUB,INTERNAL-TYN,2273.6,0.0,1,10,5,1.0,Active,0,derived
+SA-ENC-DIN,Compact DIN-Rail Housing Kit (導軌外殼組),SA,1,MECH_SUB,INTERNAL-TYN,560.0,0.0,1,10,5,1.0,Active,0,derived
+SA-PSU-INT,Internal 48V Isolated PSU (內建隔離電源),SA,1,MECH_SUB,INTERNAL-TYN,4133.36,0.0,1,10,5,1.0,Active,0,derived
+SA-HMI-FRT,Front I/O & LED Display Panel (前面板模組),SA,1,MECH_SUB,INTERNAL-TYN,831.94,0.0,1,10,5,1.0,Active,0,derived
+SA-CBL-KIT,Shielded Internal Harness Kit (內部線束組),SA,1,MECH_SUB,INTERNAL-TYN,952.0,0.0,1,10,5,1.0,Active,0,derived
+SA-LEG-PCB,Legacy Gen-2 PLC Mainboard (舊世代主機板),SA,1,PCBA,INTERNAL-TYN,3651.45,0.0,1,10,5,1.0,ECO_PhaseOut,0,derived
+RM-IC-001,Industrial FPGA SoC XQ-700 (關鍵FPGA晶片),RM,2,IC,SUP-US-01,6400.0,0.0,14,100,25,3.0,Active,0,derived
+RM-IC-002,Isolated Gate Driver IC (隔離閘極驅動IC),RM,2,IC,SUP-US-02,1450.0,0.0,12,250,50,2.5,Active,0,derived
+RM-IC-003,Real-Time Motion MCU 32-bit (運動控制MCU),RM,2,IC,SUP-US-02,1980.0,0.0,12,200,50,2.5,Active,0,derived
+RM-IC-004,Industrial DDR5 ECC Module (工業級記憶體),RM,2,IC,SUP-KR-01,2850.0,0.0,9,150,50,2.0,Active,0,derived
+RM-IC-005,650V GaN Power FET (氮化鎵功率電晶體),RM,2,IC,SUP-JP-01,1120.0,0.0,11,300,100,2.5,Active,0,derived
+RM-IC-006,24-bit Precision ADC Sensor IC (高精度ADC),RM,2,IC,SUP-EU-01,1680.0,0.0,13,150,50,3.0,Active,0,derived
+RM-IC-007,EtherCAT Slave Controller ASIC (通訊ASIC),RM,2,IC,SUP-EU-01,1260.0,0.0,13,200,50,2.5,Active,0,derived
+RM-IC-008,Industrial NVMe Flash 256GB (工業快閃記憶體),RM,2,IC,SUP-KR-01,1540.0,0.0,9,200,50,2.0,Active,0,derived
+RM-IC-009,Multi-Rail PMIC Power Mgmt (電源管理IC),RM,2,IC,SUP-TW-06,480.0,0.0,10,500,100,2.0,Active,0,derived
+RM-IC-010,SiC Schottky Diode Array (碳化矽二極體),RM,2,IC,SUP-JP-01,720.0,0.0,11,300,100,2.0,Active,0,derived
+RM-IC-011,CAN-FD & RS485 Transceiver (工業收發器),RM,2,IC,SUP-TW-06,290.0,0.0,10,500,100,2.0,Active,0,derived
+RM-IC-012,Precision MEMS Accelerometer (微機電感測器),RM,2,IC,SUP-EU-01,940.0,0.0,13,200,50,2.5,Active,0,derived
+RM-PCB-001,12-Layer HDI Compute PCB (12層高密度主機板),RM,2,PCB,SUP-TW-02,1850.0,0.0,5,200,50,1.5,Active,0,derived
+RM-PCB-002,6-Layer Heavy-Copper Power PCB (厚銅電源板),RM,2,PCB,SUP-TW-01,1120.0,0.0,4,250,50,1.5,Active,0,derived
+RM-PCB-003,8-Layer Motion Control PCB (8層驅動板),RM,2,PCB,SUP-TW-02,1380.0,0.0,5,150,50,1.5,Active,0,derived
+RM-PCB-004,6-Layer EtherCAT I/O PCB (6層通訊板),RM,2,PCB,SUP-TW-01,620.0,0.0,4,300,100,1.5,Active,0,derived
+RM-PCB-005,4-Layer Low-Noise Sensor PCB (4層感測板),RM,2,PCB,SUP-TW-01,440.0,0.0,4,300,100,1.5,Active,0,derived
+RM-PCB-006,4-Layer Front Panel HMI PCB (前面板電路板),RM,2,PCB,SUP-TW-01,280.0,0.0,4,400,100,1.5,Active,0,derived
+RM-PCB-007,2-Layer Isolated PSU PCB (隔離電源板),RM,2,PCB,SUP-TW-01,310.0,0.0,4,400,100,1.5,Active,0,derived
+RM-PCB-008,4-Layer Thermal Fan Control PCB (風扇控制板),RM,2,PCB,SUP-TW-02,240.0,0.0,5,300,100,1.5,Active,0,derived
+RM-PAS-001,High-Cap Ceramic MLCC 22uF (高容積層電容),RM,2,PAS,SUP-JP-02,14.0,0.0,6,8000,2000,2.0,Active,0,derived
+RM-PAS-002,Automotive MLCC 10uF 50V (車規電容),RM,2,PAS,SUP-JP-02,11.0,0.0,6,10000,2000,2.0,Active,0,derived
+RM-PAS-003,Precision Thin-Film Resistor Pack (精密電阻包),RM,2,PAS,SUP-TW-07,8.0,0.0,3,10000,5000,1.5,Active,0,derived
+RM-PAS-004,High-Current Shielded Inductor (大電流電感),RM,2,PAS,SUP-JP-02,78.0,0.0,6,2000,500,2.0,Active,0,derived
+RM-PAS-005,TVS Surge Protection Array (突波保護器),RM,2,PAS,SUP-TW-07,36.0,0.0,3,4000,1000,1.5,Active,0,derived
+RM-PAS-006,Industrial RJ45 MagJack Dual (雙孔網路座),RM,2,PAS,SUP-EU-02,165.0,0.0,7,1000,250,2.0,Active,0,derived
+RM-PAS-007,High-Density Board-to-Board Conn (高密度連接器),RM,2,PAS,SUP-EU-02,140.0,0.0,7,1500,500,2.0,Active,0,derived
+RM-PAS-008,Terminal Block 12-Pin Pluggable (可插拔端子台),RM,2,PAS,SUP-EU-02,115.0,0.0,7,1000,250,2.0,Active,0,derived
+RM-PAS-009,Industrial Crystal Oscillator 25MHz (石英振盪器),RM,2,PAS,SUP-JP-02,42.0,0.0,6,3000,1000,2.0,Active,0,derived
+RM-PAS-010,EMI Common-Mode Choke (共模濾波電感),RM,2,PAS,SUP-TW-07,54.0,0.0,3,2500,500,1.5,Active,0,derived
+RM-PAS-011,Shielded Internal Ribbon Harness (遮蔽排線組),RM,2,PAS,SUP-TW-08,195.0,0.0,3,500,100,1.5,Active,0,derived
+RM-PAS-012,High-Flex Power Wire Harness (高耐彎電源線束),RM,2,PAS,SUP-TW-08,230.0,0.0,3,500,100,1.5,Active,0,derived
+RM-PAS-013,M12 Waterproof Industrial Connector (防水連接器),RM,2,PAS,SUP-EU-02,260.0,0.0,7,600,200,2.0,Active,0,derived
+RM-PAS-014,OLED Status Indicator Strip (狀態顯示條),RM,2,PAS,SUP-TW-07,320.0,0.0,3,400,100,1.5,Active,0,derived
+RM-PWR-001,Planar High-Freq Transformer (平面高頻變壓器),RM,2,PWR,SUP-AS-01,680.0,0.0,6,300,100,2.0,Active,0,derived
+RM-PWR-002,Isolated DC-DC Brick 48V-12V (隔離電源磚),RM,2,PWR,SUP-AS-01,920.0,0.0,6,250,50,2.0,Active,0,derived
+RM-PWR-003,Copper Vapor-Chamber Heatsink (銅均溫板散熱片),RM,2,PWR,SUP-TW-05,860.0,0.0,4,200,50,1.5,Active,0,derived
+RM-PWR-004,Dual-Ball Industrial PWM Fan (工業長壽風扇),RM,2,PWR,SUP-CN-01,290.0,0.0,5,500,100,1.5,Active,0,derived
+RM-PWR-005,Long-Life Electrolytic Cap 450V (長壽電解電容),RM,2,PWR,SUP-JP-02,145.0,0.0,6,1200,300,2.0,Active,0,derived
+RM-PWR-006,High-Conductivity Thermal Pad (導熱矽膠片),RM,2,PWR,SUP-TW-05,85.0,0.0,4,1500,500,1.5,Active,0,derived
+RM-PWR-007,Precision Servo Encoder Coupling (編碼器聯軸器),RM,2,PWR,SUP-JP-03,740.0,0.0,6,150,50,2.0,Active,0,derived
+RM-PWR-008,Industrial Solid-State Relay (固態繼電器),RM,2,PWR,SUP-JP-03,510.0,0.0,6,250,50,2.0,Active,0,derived
+RM-PWR-009,Current-Sense Hall Module (霍爾電流感測器),RM,2,PWR,SUP-AS-01,390.0,0.0,6,400,100,2.0,Active,0,derived
+RM-PWR-010,EMC Line Filter Module 20A (電源濾波模組),RM,2,PWR,SUP-AS-01,460.0,0.0,6,300,100,2.0,Active,0,derived
+RM-MEC-001,CNC Extruded Aluminum Chassis (CNC鋁擠型機殼),RM,2,MEC,SUP-TW-03,1240.0,0.0,3,150,50,1.5,Active,0,derived
+RM-MEC-002,Die-Cast IP65 Sensor Housing (壓鑄防水外殼),RM,2,MEC,SUP-TW-04,580.0,0.0,4,250,50,1.5,Active,0,derived
+RM-MEC-003,Compact Sheet-Metal DIN Chassis (鋼板導軌機殼),RM,2,MEC,SUP-CN-01,340.0,0.0,5,400,100,1.5,Active,0,derived
+RM-MEC-004,Anodized Front Bezel Plate (陽極前面板),RM,2,MEC,SUP-TW-03,260.0,0.0,3,300,100,1.5,Active,0,derived
+RM-MEC-005,EMI Conductive Silicone Gasket (導電防塵墊圈),RM,2,MEC,SUP-TW-04,65.0,0.0,4,2000,500,1.5,Active,0,derived
+RM-MEC-006,Stainless Mounting Bracket Set (不鏽鋼固定架),RM,2,MEC,SUP-TW-03,95.0,0.0,3,1000,250,1.5,Active,0,derived
+RM-MEC-007,Laser-Etched Spec Label & ESD Bag (防靜電包材),RM,2,MEC,SUP-TW-04,45.0,0.0,4,3000,1000,1.5,Active,0,derived
+RM-MEC-008,Industrial Shock-Absorb Carton (防震出口紙箱),RM,2,MEC,SUP-TW-04,110.0,0.0,4,1000,250,1.5,Active,0,derived
+RM-MEC-009,Thermal Interface Mounting Clip (散熱扣具組),RM,2,MEC,SUP-TW-03,75.0,0.0,3,1500,500,1.5,Active,0,derived
+RM-MEC-010,Heavy-Duty Wall Mount Frame (重載壁掛架),RM,2,MEC,SUP-CN-01,210.0,0.0,5,500,100,1.5,Active,0,derived
+RM-ECO-001,Legacy Gen-2 16-bit MCU (舊世代控制晶片),RM,2,ECO,SUP-US-02,1180.0,0.0,12,300,100,2.0,ECO_PhaseOut,0,derived
+RM-ECO-002,Legacy 4-Layer PLC PCB Rev.B (舊版PLC電路板),RM,2,ECO,SUP-TW-02,790.0,0.0,5,300,100,1.5,ECO_PhaseOut,0,derived
+RM-ECO-003,Legacy Parallel Bus Transceiver (舊式匯流排IC),RM,2,ECO,SUP-TW-06,340.0,0.0,10,500,100,2.0,ECO_PhaseOut,0,derived
+RM-ECO-004,Legacy Stamped Steel Cover Rev.A (舊款鐵蓋),RM,2,ECO,SUP-CN-01,295.0,0.0,5,500,100,1.5,ECO_PhaseOut,0,derived
+RM-ECO-005,Legacy 24V Linear Transformer (舊款線性變壓器),RM,2,ECO,SUP-AS-01,520.0,0.0,6,300,100,2.0,ECO_PhaseOut,0,derived
+RM-ECO-006,Legacy DB25 Panel Connector (舊式並列連接器),RM,2,ECO,SUP-EU-02,185.0,0.0,7,800,200,2.0,ECO_PhaseOut,0,derived

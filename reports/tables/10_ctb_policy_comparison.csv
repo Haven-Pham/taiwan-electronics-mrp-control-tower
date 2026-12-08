@@ -1,0 +1,4 @@
+policy,total_wos,full_ctb_wos,full_ctb_wo_rate_pct,unit_ctb_rate_pct,total_order_revenue_ntd,revenue_unlocked_ntd,revenue_blocked_ntd,revenue_ctb_rate_pct,tier1_revenue_ctb_pct,gating_parts_count
+fifo,164,84,51.22,53.18,203019000.0,104752000.0,98267000.0,51.6,43.66,4
+tier1_priority,164,85,51.83,53.56,203019000.0,106688000.0,96331000.0,52.55,52.22,5
+bottleneck_throughput,164,86,52.44,55.02,203019000.0,108040000.0,94979000.0,53.22,51.57,5

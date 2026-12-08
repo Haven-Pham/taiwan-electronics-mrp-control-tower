@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taiwan Electronics MRP, CTB (齊料率) & E&O (呆滯料) Control Tower</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="top-row">
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">Taiwan Electronics Supply Chain · Interactive Control Tower</p>
+          <h1 data-i18n="title">MRP, Clear-to-Build (齊料率) &amp; E&amp;O (呆滯料) Control Tower</h1>
+          <p class="lede" data-i18n="lede">
+            Official MOEA Taiwan electronics order and inventory-ratio cycles (2019–2026) paired with a seeded Taoyuan–Hsinchu industrial electronics ERP plant (6 FGs, 12 SAs, 60 RMs, 18 suppliers, snapshot 2026-09-28).
+          </p>
+        </div>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Language">
+            <button id="btn-en" aria-pressed="true">EN</button>
+            <button id="btn-zh" aria-pressed="false">繁體中文</button>
+          </div>
+          <button id="btn-theme" class="ghost" data-i18n="themeBtn">Dark mode</button>
+        </div>
+      </div>
+      <nav class="nav-pills" aria-label="Sections">
+        <a href="#sec-macro" data-i18n="navMacro">1. MOEA Cycle</a>
+        <a href="#sec-ctb" data-i18n="navCtb">2. CTB &amp; Gating ICs</a>
+        <a href="#sec-mrp" data-i18n="navMrp">3. PO Action Queue</a>
+        <a href="#sec-sup" data-i18n="navSup">4. Supplier &amp; Safety Stock</a>
+        <a href="#sec-eo" data-i18n="navEo">5. E&amp;O Aging</a>
+        <a href="#sec-sim" data-i18n="navSim">6. Policy &amp; 20-Seed Stress</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="kpis" id="kpi-strip" aria-label="Headline KPIs"></section>
+    <p class="note" id="real-vs-assumed-note"></p>
+
+    <section class="block" id="sec-macro">
+      <h2 data-i18n="hMacro">1. Real Taiwan MOEA Electronics Cycle (2019–2026)</h2>
+      <p class="takeaway warn" id="takeaway-macro"></p>
+      <div class="grid two">
+        <div class="card">
+          <h3 data-i18n="cMacroOrders">MOEA Monthly Export Orders (US$ Billion)</h3>
+          <div class="svg-wrap" id="chart-moea-orders"></div>
+          <div class="legend" id="legend-moea-orders"></div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="cMacroInv">MOEA Manufacturing Inventory Ratio / 存貨率 (%)</h3>
+          <div class="svg-wrap" id="chart-moea-inv"></div>
+          <div class="legend" id="legend-moea-inv"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-ctb">
+      <h2 data-i18n="hCtb">2. Clear-to-Build (工單齊料率) &amp; Bottleneck Allocation</h2>
+      <p class="takeaway" id="takeaway-ctb"></p>
+      <div class="filters">
+        <span class="pick" data-i18n="lblCtbPolicy">Allocation policy:</span>
+        <div class="seg" role="group" aria-label="CTB Allocation Policy">
+          <button data-ctb="fifo" aria-pressed="false">FIFO</button>
+          <button data-ctb="tier1_priority" aria-pressed="false">Tier-1 Priority</button>
+          <button data-ctb="bottleneck_throughput" aria-pressed="true">TOC Throughput</button>
+        </div>
+        <label class="pick">
+          <span data-i18n="lblWoStatus">WO status:</span>
+          <select id="filter-wo-status">
+            <option value="ALL">All (164)</option>
+            <option value="Blocked">Blocked</option>
+            <option value="Partial_CTB">Partial CTB</option>
+            <option value="Full_CTB">Full CTB</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid two">
+        <div class="card">
+          <h3 data-i18n="cCtbCompare">Allocation Rule Comparison (Zero Extra Spend)</h3>
+          <div class="svg-wrap" id="chart-ctb-compare"></div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="cGating">Primary Gating ICs Driving 100% of Blocked Revenue</h3>
+          <div class="svg-wrap" id="chart-gating"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px;">
+        <h3 id="wo-table-title">Work-Order Clear-to-Build Queue</h3>
+        <div class="table-scroll" id="table-wo"></div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-mrp">
+      <h2 data-i18n="hMrp">3. 16-Week MRP Action Queue (採購行動清單) &amp; MOQ Overhead</h2>
+      <p class="takeaway" id="takeaway-mrp"></p>
+      <div class="grid two">
+        <div class="card">
+          <h3 data-i18n="cActionCounts">ERP Action Messages by Type</h3>
+          <div class="svg-wrap" id="chart-actions"></div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="cMoqSpend">16-Week Planned Spend vs. MOQ Rounding Excess</h3>
+          <div class="svg-wrap" id="chart-moq"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px;">
+        <div class="filters">
+          <label class="pick">
+            <span data-i18n="lblActionType">Action:</span>
+            <select id="filter-action-type">
+              <option value="ALL">All</option>
+              <option value="PAST_DUE_NEW_PO">PAST_DUE_NEW_PO</option>
+              <option value="PULL_IN_EXPEDITE">PULL_IN_EXPEDITE</option>
+              <option value="NEW_PO_RELEASE">NEW_PO_RELEASE</option>
+              <option value="PUSH_OUT">PUSH_OUT</option>
+              <option value="CANCEL_PO">CANCEL_PO</option>
+            </select>
+          </label>
+          <label class="pick">
+            <span data-i18n="lblCommodity">Commodity:</span>
+            <select id="filter-action-comm">
+              <option value="ALL">All</option>
+              <option value="IC">IC</option>
+              <option value="PCB">PCB</option>
+              <option value="PAS">PAS</option>
+              <option value="PWR">PWR</option>
+              <option value="MEC">MEC</option>
+              <option value="ECO">ECO</option>
+            </select>
+          </label>
+          <span class="note" id="action-filter-summary" style="margin:0;"></span>
+        </div>
+        <div class="table-scroll" id="table-actions"></div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-sup">
+      <h2 data-i18n="hSup">4. Supplier OTD Scorecard &amp; Safety-Stock Unreliability Penalty</h2>
+      <p class="takeaway" id="takeaway-sup"></p>
+      <div class="grid two">
+        <div class="card">
+          <h3 data-i18n="cSupScatter">18 Suppliers: Lead-Time Drift (Weeks) vs. Empirical OTD (%)</h3>
+          <div class="svg-wrap" id="chart-sup-scatter"></div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="cSsDecomp">95%-Service Safety Stock: Demand vs. Supplier Penalty (NT$M)</h3>
+          <div class="svg-wrap" id="chart-ss-decomp"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px;">
+        <h3 data-i18n="cSupTable">Supplier Performance Scorecard (2,193 Closed POs)</h3>
+        <div class="table-scroll" id="table-suppliers"></div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-eo">
+      <h2 data-i18n="hEo">5. Excess &amp; Obsolete Inventory (呆滯料 E&amp;O) &amp; Cash Recovery</h2>
+      <p class="takeaway" id="takeaway-eo"></p>
+      <div class="grid three" id="eo-levers" style="margin-bottom:14px;"></div>
+      <div class="grid two">
+        <div class="card">
+          <h3 data-i18n="cEoAging">Inventory Value &amp; E&amp;O Reserve by Aging Bucket (NT$M)</h3>
+          <div class="svg-wrap" id="chart-eo-aging"></div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="cEoRoot">SLOB (&gt;180d) Root-Cause Attribution</h3>
+          <div class="svg-wrap" id="chart-eo-root"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px;">
+        <h3 data-i18n="cEoTable">Top Slow-Moving &amp; Obsolete Items (SLOB &gt; 180 Days)</h3>
+        <div class="table-scroll" id="table-eo"></div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-sim">
+      <h2 data-i18n="hSim">6. 156-Week Policy Trade-Off &amp; 20-Seed Stress-Test Robustness</h2>
+      <p class="takeaway" id="takeaway-sim"></p>
+      <div class="filters">
+        <span class="pick" data-i18n="lblScenario">Stress scenario:</span>
+        <div class="seg" role="group" aria-label="Stress Scenario">
+          <button data-sc="Baseline_MOEA_Cycle" aria-pressed="true" data-i18n="scBase">Baseline MOEA Cycle</button>
+          <button data-sc="Demand_Surge_Plus25pct" aria-pressed="false" data-i18n="scSurge">+25% Demand Surge</button>
+          <button data-sc="IC_LeadTime_Shock_Plus3w" aria-pressed="false" data-i18n="scShock">+3w IC Lead-Time Shock</button>
+        </div>
+      </div>
+      <div class="grid two">
+        <div class="card">
+          <h3 id="sim-chart-title">Revenue Fill Rate (%) &amp; DIO by Policy (Seed 2026)</h3>
+          <div class="svg-wrap" id="chart-stress"></div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="cRobust">20-Seed Paired CRN Robustness (P4 − P3, 95% CI)</h3>
+          <div class="table-scroll" id="table-robust"></div>
+          <p class="note" id="robust-note"></p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px;">
+        <h3 data-i18n="hAssump">Model Assumptions &amp; Limitations (Explicit Disclosure)</h3>
+        <ul class="list" id="assumptions-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span data-i18n="footText">Data sources: MOEA Department of Statistics (data.gov.tw IDs 16361, 16362, 16367, 16368) + seeded Northern Taiwan ERP plant model. Reconciled in Python &amp; DuckDB SQL.</span>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/Haven-Pham/taiwan-electronics-mrp-control-tower" target="_blank" rel="noopener">GitHub Repository</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

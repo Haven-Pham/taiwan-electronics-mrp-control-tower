@@ -1,0 +1,19 @@
+# OS / editors
+desktop.ini
+Thumbs.db
+.DS_Store
+~$*
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+
+# DuckDB WAL / temporary files
+*.duckdb.wal
+*.duckdb.tmp
+data/latest/

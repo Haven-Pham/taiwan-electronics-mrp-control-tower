@@ -1,0 +1,5 @@
+aging_bucket,lot_count,inventory_value_ntd,eo_reserve_ntd,value_share_pct
+0-90d (Fresh),54,20542100.0,0.0,60.53
+91-180d (Watch),1,133728.0,13372.8,0.39
+181-365d (Slow-Moving),21,7733085.0,4287433.25,22.79
+>365d (Obsolete Risk),8,5529010.0,5529010.0,16.29

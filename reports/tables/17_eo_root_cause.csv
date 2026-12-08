@@ -1,0 +1,4 @@
+excess_driver,lot_count,items_affected,aged_over_90d_value_ntd,slob_over_180d_value_ntd,eo_reserve_ntd,slob_share_pct
+Cycle_2023_Overhang,8,8,10103280.0,10103280.0,7439780.0,76.18
+ECO_PhaseOut,12,6,1955275.0,1955275.0,1774893.25,14.74
+MOQ_Overbuy,10,10,1337268.0,1203540.0,615142.8,9.08

@@ -1,0 +1,10 @@
+policy,revenue_fill_rate_pct,unit_fill_rate_pct,high_margin_fill_rate_pct,lost_revenue_3yr_ntd,avg_inventory_ntd,dio_days,avg_excess_16w_ntd,ending_excess_16w_ntd,po_orders_placed,expedited_pos,scenario
+P1_Static_Textbook_MRP,92.86,92.86,92.91,96766500.0,14555150.23,31.9,480849.94,728646.18,2237,0,Baseline_MOEA_Cycle
+P3_Dynamic_MRP_TOC_CTB,98.37,98.0,98.75,22030500.0,16542945.23,34.1,493725.22,690851.22,2347,109,Baseline_MOEA_Cycle
+P4_Supplier_LT_MOQ_Program,96.62,96.7,96.69,45844000.0,15498028.77,32.6,484173.13,690851.22,2482,69,Baseline_MOEA_Cycle
+P1_Static_Textbook_MRP,92.21,92.86,91.54,131882500.0,16580723.13,29.3,406485.23,681213.75,2738,0,Demand_Surge_Plus25pct
+P3_Dynamic_MRP_TOC_CTB,96.49,96.52,96.54,59498500.0,19887372.67,33.5,387772.16,566727.77,2795,137,Demand_Surge_Plus25pct
+P4_Supplier_LT_MOQ_Program,96.93,96.73,97.24,51934000.0,17848293.91,29.9,378996.31,566727.77,3035,68,Demand_Surge_Plus25pct
+P1_Static_Textbook_MRP,83.26,83.74,82.7,226932000.0,12974231.85,31.7,483244.66,728646.18,2016,0,IC_LeadTime_Shock_Plus3w
+P3_Dynamic_MRP_TOC_CTB,88.78,88.77,88.82,152041500.0,14408574.24,33.0,491172.31,690851.22,2135,106,IC_LeadTime_Shock_Plus3w
+P4_Supplier_LT_MOQ_Program,88.45,88.1,88.92,156588000.0,13149914.94,30.3,484195.81,690851.22,2284,60,IC_LeadTime_Shock_Plus3w

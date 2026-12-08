@@ -1,0 +1,19 @@
+supplier_id,supplier_name,region,commodity_focus,tier,promised_lt_weeks,lt_drift_weeks,lt_std_weeks,late_prob,defect_ppm
+SUP-TW-01,Taoyuan Precision PCB Co. (桃園精工電路),Taiwan-North,PCB,Strategic,4,0.3,0.6,0.14,180
+SUP-TW-02,Hsinchu HDI Circuits (新竹高密度板),Taiwan-North,PCB,Approved,5,0.9,1.1,0.3,320
+SUP-TW-03,Zhongli CNC Metalworks (中壢精密機構),Taiwan-North,MEC,Strategic,3,0.1,0.4,0.08,120
+SUP-TW-04,New Taipei Die-Cast Ltd. (新北壓鑄廠),Taiwan-North,MEC,Approved,4,0.4,0.7,0.16,240
+SUP-TW-05,Taichung Thermal Tech (台中散熱科技),Taiwan-Central,PWR,Strategic,4,0.5,0.8,0.19,210
+SUP-TW-06,Hsinchu Fabless Analog (新竹類比IC),Taiwan-North,IC,Strategic,10,1.2,1.6,0.34,95
+SUP-TW-07,Taiwan Passive Dist. (台灣被動元件代理),Taiwan-North,PAS,Strategic,3,0.2,0.5,0.1,80
+SUP-TW-08,Linkou Cable & Harness (林口線束系統),Taiwan-North,PAS,Approved,3,0.3,0.5,0.12,150
+SUP-JP-01,Osaka Power Semi KK,Japan,IC,Strategic,11,1.6,1.8,0.38,60
+SUP-JP-02,Kyoto Precision MLCC KK,Japan,PAS,Strategic,6,0.8,1.0,0.24,55
+SUP-JP-03,Nagoya Motion Bearings KK,Japan,PWR,Approved,6,0.7,0.9,0.22,90
+SUP-KR-01,Seoul Memory & Flash Corp.,South Korea,IC,Strategic,9,2.1,2.3,0.46,110
+SUP-US-01,Silicon Valley FPGA Inc.,US/EU,IC,Bottleneck,14,3.2,3.1,0.58,70
+SUP-US-02,Texas Analog & Power Inc.,US/EU,IC,Bottleneck,12,2.6,2.5,0.52,85
+SUP-EU-01,Munich Industrial Sensor GmbH,US/EU,IC,Bottleneck,13,2.4,2.4,0.49,65
+SUP-EU-02,Stuttgart Connector Systems,US/EU,PAS,Approved,7,1.3,1.4,0.35,130
+SUP-AS-01,Penang Power Magnetics Sdn.,ASEAN,PWR,Approved,6,1.4,1.5,0.36,280
+SUP-CN-01,Suzhou Sheet Metal & Fan Co.,China,MEC,Approved,5,1.5,1.7,0.39,410

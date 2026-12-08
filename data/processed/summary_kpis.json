@@ -1,0 +1,214 @@
+{
+  "as_of_date": "2026-09-28",
+  "moea": {
+    "latest_eo_elec_usd_m": 53913.0,
+    "latest_eo_ict_usd_m": 46768.0,
+    "inv_ratio_26_avg_2021_pct": 58.7,
+    "inv_ratio_26_avg_2023_pct": 86.7,
+    "inv_ratio_27_avg_2023_pct": 85.5,
+    "inv_ratio_27_avg_2026ytd_pct": 45.6,
+    "eo_elec_avg_2023_usd_m": 15816.8,
+    "eo_elec_avg_2026ytd_usd_m": 39763.8,
+    "prod_27_avg_2023": 108.4,
+    "prod_27_avg_2026ytd": 373.3,
+    "prod_27_prev_month": 384.33,
+    "prod_27_latest_month": 297.42,
+    "inv_ratio_27_prev_month_pct": 47.86,
+    "inv_ratio_27_latest_month_pct": 53.67
+  },
+  "moea_latest_orders_ym": "2026-10",
+  "moea_latest_inventory_ym": "2026-09",
+  "erp_counts": {
+    "finished_goods": 6,
+    "sub_assemblies": 12,
+    "purchased_components": 60,
+    "bom_edges": 115,
+    "suppliers": 18,
+    "open_work_orders_16w": 164,
+    "historical_closed_pos": 2193,
+    "open_pos": 86,
+    "inventory_lots": 84
+  },
+  "mrp": {
+    "items_with_shortage_no_plan": 34,
+    "total_action_messages": 102,
+    "action_counts": {
+      "PAST_DUE_NEW_PO": 52,
+      "PUSH_OUT": 20,
+      "PULL_IN_EXPEDITE": 16,
+      "NEW_PO_RELEASE": 12,
+      "CANCEL_PO": 2
+    },
+    "total_planned_spend_ntd": 31935500.0,
+    "moq_excess_spend_ntd": 13834816.19,
+    "moq_excess_share_pct": 43.32
+  },
+  "ctb_fifo": {
+    "policy": "fifo",
+    "total_wos": 164,
+    "full_ctb_wos": 84,
+    "full_ctb_wo_rate_pct": 51.22,
+    "unit_ctb_rate_pct": 53.18,
+    "total_order_revenue_ntd": 203019000.0,
+    "revenue_unlocked_ntd": 104752000.0,
+    "revenue_blocked_ntd": 98267000.0,
+    "revenue_ctb_rate_pct": 51.6,
+    "tier1_revenue_ctb_pct": 43.66,
+    "gating_parts_count": 4
+  },
+  "ctb_tier1_priority": {
+    "policy": "tier1_priority",
+    "total_wos": 164,
+    "full_ctb_wos": 85,
+    "full_ctb_wo_rate_pct": 51.83,
+    "unit_ctb_rate_pct": 53.56,
+    "total_order_revenue_ntd": 203019000.0,
+    "revenue_unlocked_ntd": 106688000.0,
+    "revenue_blocked_ntd": 96331000.0,
+    "revenue_ctb_rate_pct": 52.55,
+    "tier1_revenue_ctb_pct": 52.22,
+    "gating_parts_count": 5
+  },
+  "ctb_toc_throughput": {
+    "policy": "bottleneck_throughput",
+    "total_wos": 164,
+    "full_ctb_wos": 86,
+    "full_ctb_wo_rate_pct": 52.44,
+    "unit_ctb_rate_pct": 55.02,
+    "total_order_revenue_ntd": 203019000.0,
+    "revenue_unlocked_ntd": 108040000.0,
+    "revenue_blocked_ntd": 94979000.0,
+    "revenue_ctb_rate_pct": 53.22,
+    "tier1_revenue_ctb_pct": 51.57,
+    "gating_parts_count": 5
+  },
+  "ctb_tier1_revenue_delta_ntd": 1936000.0,
+  "ctb_toc_revenue_lift_ntd": 3288000.0,
+  "supplier_and_ss": {
+    "overall_otd_pct": 76.97,
+    "critical_suppliers_count": 5,
+    "ss_full_empirical_ntd": 9885240.46,
+    "ss_demand_only_ntd": 2924436.45,
+    "ss_supplier_penalty_ntd": 6960804.01,
+    "ss_supplier_penalty_share_pct": 70.42
+  },
+  "eo": {
+    "total_inventory_value_ntd": 33937923.0,
+    "slob_180d_value_ntd": 13262095.0,
+    "slob_180d_share_pct": 39.08,
+    "obsolete_365d_value_ntd": 5529010.0,
+    "eo_reserve_ntd": 9829816.05,
+    "excess_over_120_dos_ntd": 7012354.0,
+    "avoided_eco_po_ntd": 510000.0,
+    "cross_bom_sub_recovery_ntd": 403240.0,
+    "moq_renegotiation_recovery_ntd": 601770.6
+  },
+  "simulation_comparison": {
+    "p1_revenue_fill_pct": 92.86,
+    "p3_revenue_fill_pct": 98.37,
+    "p4_revenue_fill_pct": 96.62,
+    "p1_dio_days": 31.9,
+    "p3_dio_days": 34.1,
+    "p4_dio_days": 32.6,
+    "p1_lost_revenue_3yr_ntd": 96766500.0,
+    "p3_lost_revenue_3yr_ntd": 22030500.0,
+    "p4_lost_revenue_3yr_ntd": 45844000.0,
+    "p4_vs_p1_revenue_saved_3yr_ntd": 50922500.0,
+    "p3_vs_p1_revenue_saved_3yr_ntd": 74736000.0,
+    "p4_vs_p3_extra_lost_revenue_3yr_ntd": 23813500.0,
+    "p3_vs_p4_avg_inventory_delta_ntd": 1044916.46,
+    "p3_expedited_pos_free": 109,
+    "p4_expedited_pos_free": 69
+  },
+  "stress_test": {
+    "Baseline_MOEA_Cycle|P1_Static_Textbook_MRP": {
+      "revenue_fill_rate_pct": 92.86,
+      "dio_days": 31.9,
+      "lost_revenue_3yr_ntd": 96766500.0
+    },
+    "Baseline_MOEA_Cycle|P3_Dynamic_MRP_TOC_CTB": {
+      "revenue_fill_rate_pct": 98.37,
+      "dio_days": 34.1,
+      "lost_revenue_3yr_ntd": 22030500.0
+    },
+    "Baseline_MOEA_Cycle|P4_Supplier_LT_MOQ_Program": {
+      "revenue_fill_rate_pct": 96.62,
+      "dio_days": 32.6,
+      "lost_revenue_3yr_ntd": 45844000.0
+    },
+    "Demand_Surge_Plus25pct|P1_Static_Textbook_MRP": {
+      "revenue_fill_rate_pct": 92.21,
+      "dio_days": 29.3,
+      "lost_revenue_3yr_ntd": 131882500.0
+    },
+    "Demand_Surge_Plus25pct|P3_Dynamic_MRP_TOC_CTB": {
+      "revenue_fill_rate_pct": 96.49,
+      "dio_days": 33.5,
+      "lost_revenue_3yr_ntd": 59498500.0
+    },
+    "Demand_Surge_Plus25pct|P4_Supplier_LT_MOQ_Program": {
+      "revenue_fill_rate_pct": 96.93,
+      "dio_days": 29.9,
+      "lost_revenue_3yr_ntd": 51934000.0
+    },
+    "IC_LeadTime_Shock_Plus3w|P1_Static_Textbook_MRP": {
+      "revenue_fill_rate_pct": 83.26,
+      "dio_days": 31.7,
+      "lost_revenue_3yr_ntd": 226932000.0
+    },
+    "IC_LeadTime_Shock_Plus3w|P3_Dynamic_MRP_TOC_CTB": {
+      "revenue_fill_rate_pct": 88.78,
+      "dio_days": 33.0,
+      "lost_revenue_3yr_ntd": 152041500.0
+    },
+    "IC_LeadTime_Shock_Plus3w|P4_Supplier_LT_MOQ_Program": {
+      "revenue_fill_rate_pct": 88.45,
+      "dio_days": 30.3,
+      "lost_revenue_3yr_ntd": 156588000.0
+    }
+  },
+  "seed_robustness_p3_vs_p4": {
+    "Baseline_MOEA_Cycle": {
+      "n_seeds": 20,
+      "p3_fill_mean_pct": 96.71,
+      "p4_fill_mean_pct": 96.25,
+      "p4_minus_p3_fill_pp_mean": -0.45,
+      "p4_minus_p3_fill_pp_ci95_low": -0.81,
+      "p4_minus_p3_fill_pp_ci95_high": -0.1,
+      "p4_beats_p3_fill_share_pct": 25.0,
+      "p3_dio_mean": 35.8,
+      "p4_dio_mean": 32.9,
+      "p4_minus_p3_dio_mean": -2.83,
+      "p4_minus_p3_dio_ci95_low": -3.2,
+      "p4_minus_p3_dio_ci95_high": -2.46
+    },
+    "Demand_Surge_Plus25pct": {
+      "n_seeds": 20,
+      "p3_fill_mean_pct": 96.7,
+      "p4_fill_mean_pct": 96.31,
+      "p4_minus_p3_fill_pp_mean": -0.39,
+      "p4_minus_p3_fill_pp_ci95_low": -0.77,
+      "p4_minus_p3_fill_pp_ci95_high": -0.02,
+      "p4_beats_p3_fill_share_pct": 20.0,
+      "p3_dio_mean": 33.4,
+      "p4_dio_mean": 30.6,
+      "p4_minus_p3_dio_mean": -2.72,
+      "p4_minus_p3_dio_ci95_low": -3.15,
+      "p4_minus_p3_dio_ci95_high": -2.28
+    },
+    "IC_LeadTime_Shock_Plus3w": {
+      "n_seeds": 20,
+      "p3_fill_mean_pct": 88.25,
+      "p4_fill_mean_pct": 87.6,
+      "p4_minus_p3_fill_pp_mean": -0.65,
+      "p4_minus_p3_fill_pp_ci95_low": -0.91,
+      "p4_minus_p3_fill_pp_ci95_high": -0.38,
+      "p4_beats_p3_fill_share_pct": 10.0,
+      "p3_dio_mean": 34.3,
+      "p4_dio_mean": 31.6,
+      "p4_minus_p3_dio_mean": -2.74,
+      "p4_minus_p3_dio_ci95_low": -3.11,
+      "p4_minus_p3_dio_ci95_high": -2.37
+    }
+  }
+}

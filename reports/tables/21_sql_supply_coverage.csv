@@ -1,0 +1,61 @@
+item_id,item_name,commodity,supplier_id,lifecycle_status,unit_cost_ntd,std_lt_weeks,fg_where_used_count,on_hand_qty,open_po_4w_qty,open_po_16w_qty,gross_req_4w,gross_req_16w,net_balance_4w,net_balance_16w,coverage_status
+RM-IC-002,Isolated Gate Driver IC (隔離閘極驅動IC),IC,SUP-US-02,Active,1450.0,12,4,669.0,0.0,2600.0,1985.11,6310.34,-1316.11,-3041.34,Shortage_4W_Critical
+RM-IC-005,650V GaN Power FET (氮化鎵功率電晶體),IC,SUP-JP-01,Active,1120.0,11,2,618.0,0.0,2200.0,1748.45,5426.93,-1130.45,-2608.93,Shortage_4W_Critical
+RM-IC-003,Real-Time Motion MCU 32-bit (運動控制MCU),IC,SUP-US-02,Active,1980.0,12,2,305.0,0.0,1000.0,705.91,2314.61,-400.91,-1009.61,Shortage_4W_Critical
+RM-IC-007,EtherCAT Slave Controller ASIC (通訊ASIC),IC,SUP-EU-01,Active,1260.0,13,2,247.0,0.0,800.0,555.95,1804.56,-308.95,-757.56,Shortage_4W_Critical
+RM-IC-001,Industrial FPGA SoC XQ-700 (關鍵FPGA晶片),IC,SUP-US-01,Active,6400.0,14,2,116.0,0.0,550.0,404.98,1282.27,-288.98,-616.27,Shortage_4W_Critical
+RM-IC-006,24-bit Precision ADC Sensor IC (高精度ADC),IC,SUP-EU-01,Active,1680.0,13,1,178.0,0.0,500.0,381.52,1193.52,-203.52,-515.52,Shortage_4W_Critical
+RM-PWR-001,Planar High-Freq Transformer (平面高頻變壓器),PWR,SUP-AS-01,Active,680.0,6,1,168.0,400.0,800.0,358.55,1090.8,209.45,-122.8,Shortage_16W_Watch
+RM-PCB-001,12-Layer HDI Compute PCB (12層高密度主機板),PCB,SUP-TW-02,Active,1850.0,5,2,204.0,450.0,900.0,408.99,1294.96,245.01,-190.96,Shortage_16W_Watch
+RM-PCB-002,6-Layer Heavy-Copper Power PCB (厚銅電源板),PCB,SUP-TW-01,Active,1120.0,4,1,312.0,350.0,700.0,365.72,1112.62,296.28,-100.62,Shortage_16W_Watch
+RM-PWR-010,EMC Line Filter Module 20A (電源濾波模組),PWR,SUP-AS-01,Active,460.0,6,1,288.0,400.0,800.0,358.55,1090.8,329.45,-2.8,Shortage_16W_Watch
+RM-PWR-008,Industrial Solid-State Relay (固態繼電器),PWR,SUP-JP-03,Active,510.0,6,1,299.0,350.0,700.0,296.94,1010.0,352.06,-11.0,Shortage_16W_Watch
+RM-PWR-003,Copper Vapor-Chamber Heatsink (銅均溫板散熱片),PWR,SUP-TW-05,Active,860.0,4,2,478.0,550.0,1100.0,605.0,1837.0,423.0,-259.0,Shortage_16W_Watch
+RM-PCB-004,6-Layer EtherCAT I/O PCB (6層通訊板),PCB,SUP-TW-01,Active,620.0,4,1,341.0,500.0,1000.0,410.02,1307.32,430.98,33.68,Covered
+RM-ECO-002,Legacy 4-Layer PLC PCB Rev.B (舊版PLC電路板),ECO,SUP-TW-02,ECO_PhaseOut,790.0,5,1,545.0,0.0,0.0,4.12,4.12,540.88,540.88,Covered
+RM-PAS-014,OLED Status Indicator Strip (狀態顯示條),PAS,SUP-TW-07,Active,320.0,3,2,547.0,400.0,400.0,397.0,1257.0,550.0,-310.0,Shortage_16W_Watch
+RM-PCB-008,4-Layer Thermal Fan Control PCB (風扇控制板),PCB,SUP-TW-02,Active,240.0,5,2,562.0,600.0,1200.0,611.05,1855.37,550.95,-93.37,Shortage_16W_Watch
+RM-ECO-006,Legacy DB25 Panel Connector (舊式並列連接器),ECO,SUP-EU-02,ECO_PhaseOut,185.0,7,1,557.0,0.0,0.0,4.04,4.04,552.96,552.96,Covered
+RM-PCB-006,4-Layer Front Panel HMI PCB (前面板電路板),PCB,SUP-TW-01,Active,280.0,4,2,560.0,400.0,800.0,400.97,1269.57,559.03,90.43,Covered
+RM-ECO-004,Legacy Stamped Steel Cover Rev.A (舊款鐵蓋),ECO,SUP-CN-01,ECO_PhaseOut,295.0,5,1,608.0,0.0,0.0,4.0,4.0,604.0,604.0,Covered
+RM-ECO-005,Legacy 24V Linear Transformer (舊款線性變壓器),ECO,SUP-AS-01,ECO_PhaseOut,520.0,6,1,420.0,300.0,300.0,4.0,4.0,716.0,716.0,Covered
+RM-IC-012,Precision MEMS Accelerometer (微機電感測器),IC,SUP-EU-01,Active,940.0,13,1,684.0,800.0,1600.0,763.03,2387.03,720.97,-103.03,Shortage_16W_Watch
+RM-MEC-004,Anodized Front Bezel Plate (陽極前面板),MEC,SUP-TW-03,Active,260.0,3,3,674.0,800.0,800.0,752.0,2337.0,722.0,-863.0,Shortage_16W_Watch
+RM-PAS-013,M12 Waterproof Industrial Connector (防水連接器),PAS,SUP-EU-02,Active,260.0,7,1,680.0,800.0,800.0,755.48,2363.4,724.52,-883.4,Shortage_16W_Watch
+RM-PCB-003,8-Layer Motion Control PCB (8層驅動板),PCB,SUP-TW-02,Active,1380.0,5,1,693.0,200.0,400.0,151.44,515.1,741.56,577.9,Covered
+RM-PWR-009,Current-Sense Hall Module (霍爾電流感測器),PWR,SUP-AS-01,Active,390.0,6,1,807.0,700.0,1400.0,717.1,2181.6,789.9,25.4,Covered
+RM-MEC-003,Compact Sheet-Metal DIN Chassis (鋼板導軌機殼),MEC,SUP-CN-01,Active,340.0,5,3,787.0,800.0,800.0,776.0,2443.0,811.0,-856.0,Shortage_16W_Watch
+RM-ECO-001,Legacy Gen-2 16-bit MCU (舊世代控制晶片),ECO,SUP-US-02,ECO_PhaseOut,1180.0,12,1,526.0,300.0,300.0,4.08,4.08,821.92,821.92,Covered
+RM-MEC-001,CNC Extruded Aluminum Chassis (CNC鋁擠型機殼),MEC,SUP-TW-03,Active,1240.0,3,3,1008.0,750.0,750.0,752.0,2337.0,1006.0,-579.0,Shortage_16W_Watch
+RM-PWR-004,Dual-Ball Industrial PWM Fan (工業長壽風扇),PWR,SUP-CN-01,Active,290.0,5,2,1184.0,1100.0,2200.0,1210.0,3674.0,1074.0,-290.0,Shortage_16W_Watch
+RM-PCB-007,2-Layer Isolated PSU PCB (隔離電源板),PCB,SUP-TW-01,Active,310.0,4,3,1043.0,900.0,1800.0,819.01,2602.29,1123.99,240.71,Covered
+RM-IC-004,Industrial DDR5 ECC Module (工業級記憶體),IC,SUP-KR-01,Active,2850.0,9,2,1139.0,800.0,1600.0,809.96,2564.53,1129.04,174.47,Covered
+RM-ECO-003,Legacy Parallel Bus Transceiver (舊式匯流排IC),ECO,SUP-TW-06,ECO_PhaseOut,340.0,10,1,1186.0,0.0,0.0,8.16,8.16,1177.84,1177.84,Covered
+RM-IC-011,CAN-FD & RS485 Transceiver (工業收發器),IC,SUP-TW-06,Active,290.0,10,2,1250.0,1200.0,2400.0,1193.52,3782.53,1256.48,-132.53,Shortage_16W_Watch
+RM-PAS-012,High-Flex Power Wire Harness (高耐彎電源線束),PAS,SUP-TW-08,Active,230.0,3,2,1433.0,1100.0,1100.0,1210.0,3674.0,1323.0,-1141.0,Shortage_16W_Watch
+RM-PAS-011,Shielded Internal Ribbon Harness (遮蔽排線組),PAS,SUP-TW-08,Active,195.0,3,2,1569.0,1100.0,1100.0,1210.0,3674.0,1459.0,-1005.0,Shortage_16W_Watch
+RM-MEC-009,Thermal Interface Mounting Clip (散熱扣具組),MEC,SUP-TW-03,Active,75.0,3,2,1178.0,1500.0,1500.0,1210.0,3674.0,1468.0,-996.0,Shortage_16W_Watch
+RM-MEC-008,Industrial Shock-Absorb Carton (防震出口紙箱),MEC,SUP-TW-04,Active,110.0,4,6,1244.0,1500.0,1500.0,1206.0,4780.0,1538.0,-2036.0,Shortage_16W_Watch
+RM-PWR-007,Precision Servo Encoder Coupling (編碼器聯軸器),PWR,SUP-JP-03,Active,740.0,6,1,1499.0,350.0,700.0,296.94,1010.0,1552.06,1189.0,Covered
+RM-PCB-005,4-Layer Low-Noise Sensor PCB (4層感測板),PCB,SUP-TW-01,Active,440.0,4,1,1569.0,400.0,800.0,385.29,1205.33,1583.71,1163.67,Covered
+RM-IC-008,Industrial NVMe Flash 256GB (工業快閃記憶體),IC,SUP-KR-01,Active,1540.0,9,2,1781.0,400.0,800.0,404.98,1282.27,1776.02,1298.73,Covered
+RM-MEC-002,Die-Cast IP65 Sensor Housing (壓鑄防水外殼),MEC,SUP-TW-04,Active,580.0,4,1,2078.0,400.0,400.0,295.0,1170.0,2183.0,1308.0,Covered
+RM-PWR-006,High-Conductivity Thermal Pad (導熱矽膠片),PWR,SUP-TW-05,Active,85.0,4,2,2016.0,2000.0,4000.0,1815.0,5511.0,2201.0,505.0,Covered
+RM-IC-009,Multi-Rail PMIC Power Mgmt (電源管理IC),IC,SUP-TW-06,Active,480.0,10,3,2243.0,1600.0,3200.0,1620.94,5141.3,2222.06,301.7,Covered
+RM-MEC-006,Stainless Mounting Bracket Set (不鏽鋼固定架),MEC,SUP-TW-03,Active,95.0,3,6,2359.0,2250.0,2250.0,2280.0,7117.0,2329.0,-2508.0,Shortage_16W_Watch
+RM-MEC-005,EMI Conductive Silicone Gasket (導電防塵墊圈),MEC,SUP-TW-04,Active,65.0,4,6,2125.0,2500.0,2500.0,2280.0,7117.0,2345.0,-2492.0,Shortage_16W_Watch
+RM-PAS-006,Industrial RJ45 MagJack Dual (雙孔網路座),PAS,SUP-EU-02,Active,165.0,7,3,2461.0,1250.0,1250.0,1204.93,3832.95,2506.07,-121.95,Shortage_16W_Watch
+RM-PAS-008,Terminal Block 12-Pin Pluggable (可插拔端子台),PAS,SUP-EU-02,Active,115.0,7,2,2437.0,1250.0,1250.0,1100.9,3573.38,2586.1,113.62,Covered
+RM-PWR-005,Long-Life Electrolytic Cap 450V (長壽電解電容),PWR,SUP-JP-02,Active,145.0,6,5,2950.0,3000.0,6000.0,3078.66,9568.54,2871.34,-618.54,Shortage_16W_Watch
+RM-MEC-010,Heavy-Duty Wall Mount Frame (重載壁掛架),MEC,SUP-CN-01,Active,210.0,5,3,3017.0,800.0,800.0,752.0,2337.0,3065.0,1480.0,Covered
+RM-PAS-007,High-Density Board-to-Board Conn (高密度連接器),PAS,SUP-EU-02,Active,140.0,7,2,2931.0,1500.0,1500.0,1198.94,3796.14,3232.06,634.86,Covered
+RM-IC-010,SiC Schottky Diode Array (碳化矽二極體),IC,SUP-JP-01,Active,720.0,11,1,3284.0,700.0,1400.0,724.27,2203.42,3259.73,2480.58,Covered
+RM-PWR-002,Isolated DC-DC Brick 48V-12V (隔離電源磚),PWR,SUP-AS-01,Active,920.0,6,3,3809.0,800.0,1600.0,802.95,2551.26,3806.05,2857.74,Covered
+RM-MEC-007,Laser-Etched Spec Label & ESD Bag (防靜電包材),MEC,SUP-TW-04,Active,45.0,4,6,2882.0,3000.0,3000.0,1797.0,7117.0,4085.0,-1235.0,Shortage_16W_Watch
+RM-PAS-010,EMI Common-Mode Choke (共模濾波電感),PAS,SUP-TW-07,Active,54.0,3,3,4093.0,2500.0,2500.0,1622.98,5165.79,4970.02,1427.21,Covered
+RM-PAS-009,Industrial Crystal Oscillator 25MHz (石英振盪器),PAS,SUP-JP-02,Active,42.0,6,3,3221.0,3000.0,3000.0,1191.48,3758.05,5029.52,2462.95,Covered
+RM-PAS-004,High-Current Shielded Inductor (大電流電感),PAS,SUP-JP-02,Active,78.0,6,4,5497.0,3000.0,3000.0,3070.5,9560.38,5426.5,-1063.38,Shortage_16W_Watch
+RM-PAS-005,TVS Surge Protection Array (突波保護器),PAS,SUP-TW-07,Active,36.0,3,2,6361.0,4000.0,4000.0,2523.73,8238.33,7837.27,2122.67,Covered
+RM-PAS-002,Automotive MLCC 10uF 50V (車規電容),PAS,SUP-JP-02,Active,11.0,6,2,13599.0,10000.0,10000.0,7543.12,23818.22,16055.88,-219.22,Shortage_16W_Watch
+RM-PAS-001,High-Cap Ceramic MLCC 22uF (高容積層電容),PAS,SUP-JP-02,Active,14.0,6,4,25660.0,16000.0,16000.0,16085.54,50846.55,25574.46,-9186.55,Shortage_16W_Watch
+RM-PAS-003,Precision Thin-Film Resistor Pack (精密電阻包),PAS,SUP-TW-07,Active,8.0,3,4,23976.0,20000.0,20000.0,16029.91,50413.87,27946.09,-6437.87,Shortage_16W_Watch

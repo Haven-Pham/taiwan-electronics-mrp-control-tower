@@ -1,0 +1,4 @@
+scenario,n_seeds,p3_fill_mean_pct,p4_fill_mean_pct,p4_minus_p3_fill_pp_mean,p4_minus_p3_fill_pp_ci95_low,p4_minus_p3_fill_pp_ci95_high,p4_beats_p3_fill_share_pct,p3_dio_mean,p4_dio_mean,p4_minus_p3_dio_mean,p4_minus_p3_dio_ci95_low,p4_minus_p3_dio_ci95_high
+Baseline_MOEA_Cycle,20,96.71,96.25,-0.45,-0.81,-0.1,25.0,35.8,32.9,-2.83,-3.2,-2.46
+Demand_Surge_Plus25pct,20,96.7,96.31,-0.39,-0.77,-0.02,20.0,33.4,30.6,-2.72,-3.15,-2.28
+IC_LeadTime_Shock_Plus3w,20,88.25,87.6,-0.65,-0.91,-0.38,10.0,34.3,31.6,-2.74,-3.11,-2.37

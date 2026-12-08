@@ -1,0 +1,38 @@
+{
+  "export_orders_ict": {
+    "dataset_id": 16361,
+    "publisher": "Ministry of Economic Affairs (Department of Statistics)",
+    "description": "Monthly Taiwan export orders — ICT products (USD millions)",
+    "url": "https://service.moea.gov.tw/EE520/opendata/經濟部統計處_外銷訂單_資訊通訊產品.csv",
+    "bytes": 37598,
+    "sha256": "59024fde67070ef3a1bc210bf83fafc579ae8c51cf07628d45f562043d691a0b",
+    "downloaded_utc": "2026-12-08T05:56:42.086415+00:00"
+  },
+  "export_orders_electronics": {
+    "dataset_id": 16362,
+    "publisher": "Ministry of Economic Affairs (Department of Statistics)",
+    "description": "Monthly Taiwan export orders — Electronic products (USD millions)",
+    "url": "https://service.moea.gov.tw/EE520/opendata/經濟部統計處_外銷訂單_電子產品.csv",
+    "bytes": 32972,
+    "sha256": "e0d803ae93daa61aa7dd65f70389f0297e40de6556f4e09e1f33f9f8cc52ac74",
+    "downloaded_utc": "2026-12-08T05:56:42.258762+00:00"
+  },
+  "mfg_prod_index": {
+    "dataset_id": 16367,
+    "publisher": "Ministry of Economic Affairs (Department of Statistics)",
+    "description": "Monthly seasonally adjusted manufacturing production index by industry (2021=100)",
+    "url": "https://service.moea.gov.tw/EE520/opendata/經濟部統計處_製造業季節調整後生產量指數.csv",
+    "bytes": 1353455,
+    "sha256": "79654852ec0849571e05f2716902606ee2405b71c7429f906eeedbc690997754",
+    "downloaded_utc": "2026-12-08T05:56:42.386937+00:00"
+  },
+  "mfg_inventory_ratio": {
+    "dataset_id": 16368,
+    "publisher": "Ministry of Economic Affairs (Department of Statistics)",
+    "description": "Monthly manufacturing inventory ratio (%) by industry",
+    "url": "https://service.moea.gov.tw/EE520/opendata/經濟部統計處_製造業存貨率.csv",
+    "bytes": 878031,
+    "sha256": "dfb46a1272eb7dd327b60c2d78dd26b54b6870574aca57b62a45151d946c45c3",
+    "downloaded_utc": "2026-12-08T05:56:42.505666+00:00"
+  }
+}

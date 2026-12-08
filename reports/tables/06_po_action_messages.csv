@@ -1,0 +1,103 @@
+action_type,urgency,item_id,item_name,commodity,supplier_id,po_id,qty,value_ntd,current_week,recommended_week,reason
+PAST_DUE_NEW_PO,Critical,RM-IC-001,Industrial FPGA SoC XQ-700 (關鍵FPGA晶片),IC,SUP-US-01,PLANNED,300.0,1920000.0,-13,1.0,Need 287 in W1 (LT=14w -> release W-13); expedite/air-freight needed
+PULL_IN_EXPEDITE,Critical,RM-IC-002,Isolated Gate Driver IC (隔離閘極驅動IC),IC,SUP-US-02,PO-2026-00098,1300.0,1885000.0,6,1.0,Projected stockout in W1; pull in PO by 5 week(s)
+PULL_IN_EXPEDITE,Critical,RM-IC-002,Isolated Gate Driver IC (隔離閘極驅動IC),IC,SUP-US-02,PO-2026-00099,1300.0,1885000.0,12,1.0,Projected stockout in W1; pull in PO by 11 week(s)
+PULL_IN_EXPEDITE,Critical,RM-IC-001,Industrial FPGA SoC XQ-700 (關鍵FPGA晶片),IC,SUP-US-01,PO-2026-00048,275.0,1760000.0,5,1.0,Projected stockout in W1; pull in PO by 4 week(s)
+PULL_IN_EXPEDITE,Critical,RM-IC-001,Industrial FPGA SoC XQ-700 (關鍵FPGA晶片),IC,SUP-US-01,PO-2026-00049,275.0,1760000.0,12,1.0,Projected stockout in W1; pull in PO by 11 week(s)
+PAST_DUE_NEW_PO,Critical,RM-IC-002,Isolated Gate Driver IC (隔離閘極驅動IC),IC,SUP-US-02,PLANNED,1150.0,1667500.0,-11,1.0,Need 1101 in W1 (LT=12w -> release W-11); expedite/air-freight needed
+PULL_IN_EXPEDITE,Critical,RM-IC-005,650V GaN Power FET (氮化鎵功率電晶體),IC,SUP-JP-01,PO-2026-00249,1100.0,1232000.0,5,1.0,Projected stockout in W1; pull in PO by 4 week(s)
+PULL_IN_EXPEDITE,Critical,RM-IC-005,650V GaN Power FET (氮化鎵功率電晶體),IC,SUP-JP-01,PO-2026-00250,1100.0,1232000.0,11,1.0,Projected stockout in W1; pull in PO by 10 week(s)
+PAST_DUE_NEW_PO,Critical,RM-IC-005,650V GaN Power FET (氮化鎵功率電晶體),IC,SUP-JP-01,PLANNED,1000.0,1120000.0,-10,1.0,Need 901 in W1 (LT=11w -> release W-10); expedite/air-freight needed
+PULL_IN_EXPEDITE,Critical,RM-IC-003,Real-Time Motion MCU 32-bit (運動控制MCU),IC,SUP-US-02,PO-2026-00148,500.0,990000.0,6,2.0,Projected stockout in W2; pull in PO by 4 week(s)
+PULL_IN_EXPEDITE,Critical,RM-IC-003,Real-Time Motion MCU 32-bit (運動控制MCU),IC,SUP-US-02,PO-2026-00149,500.0,990000.0,11,2.0,Projected stockout in W2; pull in PO by 9 week(s)
+PULL_IN_EXPEDITE,Critical,RM-PCB-001,12-Layer HDI Compute PCB (12層高密度主機板),PCB,SUP-TW-02,PO-2026-00652,450.0,832500.0,4,2.0,Projected stockout in W2; pull in PO by 2 week(s)
+PULL_IN_EXPEDITE,Critical,RM-PCB-001,12-Layer HDI Compute PCB (12層高密度主機板),PCB,SUP-TW-02,PO-2026-00653,450.0,832500.0,8,2.0,Projected stockout in W2; pull in PO by 6 week(s)
+PAST_DUE_NEW_PO,Critical,RM-IC-003,Real-Time Motion MCU 32-bit (運動控制MCU),IC,SUP-US-02,PLANNED,350.0,693000.0,-11,1.0,Need 343 in W1 (LT=12w -> release W-11); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-002,Isolated Gate Driver IC (隔離閘極驅動IC),IC,SUP-US-02,PLANNED,450.0,652500.0,-8,4.0,Need 402 in W4 (LT=12w -> release W-8); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-001,Industrial FPGA SoC XQ-700 (關鍵FPGA晶片),IC,SUP-US-01,PLANNED,100.0,640000.0,-12,2.0,Need 63 in W2 (LT=14w -> release W-12); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-001,Industrial FPGA SoC XQ-700 (關鍵FPGA晶片),IC,SUP-US-01,PLANNED,100.0,640000.0,-11,3.0,Need 45 in W3 (LT=14w -> release W-11); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-001,Industrial FPGA SoC XQ-700 (關鍵FPGA晶片),IC,SUP-US-01,PLANNED,100.0,640000.0,-10,4.0,Need 29 in W4 (LT=14w -> release W-10); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-001,Industrial FPGA SoC XQ-700 (關鍵FPGA晶片),IC,SUP-US-01,PLANNED,100.0,640000.0,-5,9.0,Need 82 in W9 (LT=14w -> release W-5); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-001,Industrial FPGA SoC XQ-700 (關鍵FPGA晶片),IC,SUP-US-01,PLANNED,100.0,640000.0,-4,10.0,Need 54 in W10 (LT=14w -> release W-4); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-001,Industrial FPGA SoC XQ-700 (關鍵FPGA晶片),IC,SUP-US-01,PLANNED,100.0,640000.0,-3,11.0,Need 32 in W11 (LT=14w -> release W-3); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-002,Isolated Gate Driver IC (隔離閘極驅動IC),IC,SUP-US-02,PLANNED,400.0,580000.0,-10,2.0,Need 356 in W2 (LT=12w -> release W-10); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-002,Isolated Gate Driver IC (隔離閘極驅動IC),IC,SUP-US-02,PLANNED,400.0,580000.0,-7,5.0,Need 373 in W5 (LT=12w -> release W-7); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-002,Isolated Gate Driver IC (隔離閘極驅動IC),IC,SUP-US-02,PLANNED,400.0,580000.0,-3,9.0,Need 356 in W9 (LT=12w -> release W-3); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-002,Isolated Gate Driver IC (隔離閘極驅動IC),IC,SUP-US-02,PLANNED,350.0,507500.0,-9,3.0,Need 330 in W3 (LT=12w -> release W-9); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-002,Isolated Gate Driver IC (隔離閘極驅動IC),IC,SUP-US-02,PLANNED,350.0,507500.0,-2,10.0,Need 337 in W10 (LT=12w -> release W-2); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-002,Isolated Gate Driver IC (隔離閘極驅動IC),IC,SUP-US-02,PLANNED,350.0,507500.0,-1,11.0,Need 325 in W11 (LT=12w -> release W-1); expedite/air-freight needed
+PULL_IN_EXPEDITE,Critical,RM-IC-007,EtherCAT Slave Controller ASIC (通訊ASIC),IC,SUP-EU-01,PO-2026-00348,400.0,504000.0,5,2.0,Projected stockout in W2; pull in PO by 3 week(s)
+PULL_IN_EXPEDITE,Critical,RM-IC-007,EtherCAT Slave Controller ASIC (通訊ASIC),IC,SUP-EU-01,PO-2026-00349,400.0,504000.0,12,2.0,Projected stockout in W2; pull in PO by 10 week(s)
+PAST_DUE_NEW_PO,Critical,RM-IC-005,650V GaN Power FET (氮化鎵功率電晶體),IC,SUP-JP-01,PLANNED,400.0,448000.0,-7,4.0,Need 378 in W4 (LT=11w -> release W-7); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-005,650V GaN Power FET (氮化鎵功率電晶體),IC,SUP-JP-01,PLANNED,400.0,448000.0,-2,9.0,Need 353 in W9 (LT=11w -> release W-2); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-005,650V GaN Power FET (氮化鎵功率電晶體),IC,SUP-JP-01,PLANNED,400.0,448000.0,-1,10.0,Need 321 in W10 (LT=11w -> release W-1); expedite/air-freight needed
+PULL_IN_EXPEDITE,Critical,RM-IC-006,24-bit Precision ADC Sensor IC (高精度ADC),IC,SUP-EU-01,PO-2026-00298,250.0,420000.0,7,2.0,Projected stockout in W2; pull in PO by 5 week(s)
+PULL_IN_EXPEDITE,Critical,RM-IC-006,24-bit Precision ADC Sensor IC (高精度ADC),IC,SUP-EU-01,PO-2026-00299,250.0,420000.0,11,2.0,Projected stockout in W2; pull in PO by 9 week(s)
+PAST_DUE_NEW_PO,Critical,RM-IC-003,Real-Time Motion MCU 32-bit (運動控制MCU),IC,SUP-US-02,PLANNED,200.0,396000.0,-10,2.0,Need 148 in W2 (LT=12w -> release W-10); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-003,Real-Time Motion MCU 32-bit (運動控制MCU),IC,SUP-US-02,PLANNED,200.0,396000.0,-9,3.0,Need 66 in W3 (LT=12w -> release W-9); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-003,Real-Time Motion MCU 32-bit (運動控制MCU),IC,SUP-US-02,PLANNED,200.0,396000.0,-8,4.0,Need 13 in W4 (LT=12w -> release W-8); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-003,Real-Time Motion MCU 32-bit (運動控制MCU),IC,SUP-US-02,PLANNED,200.0,396000.0,-3,9.0,Need 101 in W9 (LT=12w -> release W-3); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-003,Real-Time Motion MCU 32-bit (運動控制MCU),IC,SUP-US-02,PLANNED,200.0,396000.0,-2,10.0,Need 27 in W10 (LT=12w -> release W-2); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-007,EtherCAT Slave Controller ASIC (通訊ASIC),IC,SUP-EU-01,PLANNED,300.0,378000.0,-12,1.0,Need 263 in W1 (LT=13w -> release W-12); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-PCB-001,12-Layer HDI Compute PCB (12層高密度主機板),PCB,SUP-TW-02,PLANNED,200.0,370000.0,-4,1.0,Need 81 in W1 (LT=5w -> release W-4); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-PCB-001,12-Layer HDI Compute PCB (12層高密度主機板),PCB,SUP-TW-02,PLANNED,200.0,370000.0,-2,3.0,Need 41 in W3 (LT=5w -> release W-2); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-005,650V GaN Power FET (氮化鎵功率電晶體),IC,SUP-JP-01,PLANNED,300.0,336000.0,-9,2.0,Need 248 in W2 (LT=11w -> release W-9); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-005,650V GaN Power FET (氮化鎵功率電晶體),IC,SUP-JP-01,PLANNED,300.0,336000.0,-8,3.0,Need 297 in W3 (LT=11w -> release W-8); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-005,650V GaN Power FET (氮化鎵功率電晶體),IC,SUP-JP-01,PLANNED,300.0,336000.0,-3,8.0,Need 270 in W8 (LT=11w -> release W-3); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-006,24-bit Precision ADC Sensor IC (高精度ADC),IC,SUP-EU-01,PLANNED,200.0,336000.0,-12,1.0,Need 172 in W1 (LT=13w -> release W-12); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-PCB-002,6-Layer Heavy-Copper Power PCB (厚銅電源板),PCB,SUP-TW-01,PLANNED,250.0,280000.0,-2,2.0,Need 4 in W2 (LT=4w -> release W-2); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-006,24-bit Precision ADC Sensor IC (高精度ADC),IC,SUP-EU-01,PLANNED,150.0,252000.0,-11,2.0,Need 60 in W2 (LT=13w -> release W-11); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-006,24-bit Precision ADC Sensor IC (高精度ADC),IC,SUP-EU-01,PLANNED,150.0,252000.0,-9,4.0,Need 77 in W4 (LT=13w -> release W-9); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-006,24-bit Precision ADC Sensor IC (高精度ADC),IC,SUP-EU-01,PLANNED,150.0,252000.0,-7,6.0,Need 55 in W6 (LT=13w -> release W-7); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-007,EtherCAT Slave Controller ASIC (通訊ASIC),IC,SUP-EU-01,PLANNED,200.0,252000.0,-11,2.0,Need 86 in W2 (LT=13w -> release W-11); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-007,EtherCAT Slave Controller ASIC (通訊ASIC),IC,SUP-EU-01,PLANNED,200.0,252000.0,-9,4.0,Need 91 in W4 (LT=13w -> release W-9); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-007,EtherCAT Slave Controller ASIC (通訊ASIC),IC,SUP-EU-01,PLANNED,200.0,252000.0,-4,9.0,Need 100 in W9 (LT=13w -> release W-4); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-007,EtherCAT Slave Controller ASIC (通訊ASIC),IC,SUP-EU-01,PLANNED,200.0,252000.0,-2,11.0,Need 92 in W11 (LT=13w -> release W-2); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-PWR-001,Planar High-Freq Transformer (平面高頻變壓器),PWR,SUP-AS-01,PLANNED,300.0,204000.0,-5,1.0,Need 106 in W1 (LT=6w -> release W-5); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-012,Precision MEMS Accelerometer (微機電感測器),IC,SUP-EU-01,PLANNED,200.0,188000.0,-11,2.0,Need 117 in W2 (LT=13w -> release W-11); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-012,Precision MEMS Accelerometer (微機電感測器),IC,SUP-EU-01,PLANNED,200.0,188000.0,-10,3.0,Need 91 in W3 (LT=13w -> release W-10); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-PCB-004,6-Layer EtherCAT I/O PCB (6層通訊板),PCB,SUP-TW-01,PLANNED,300.0,186000.0,-2,2.0,Need 44 in W2 (LT=4w -> release W-2); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-PWR-005,Long-Life Electrolytic Cap 450V (長壽電解電容),PWR,SUP-JP-02,PLANNED,1200.0,174000.0,-4,2.0,Need 86 in W2 (LT=6w -> release W-4); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-PWR-003,Copper Vapor-Chamber Heatsink (銅均溫板散熱片),PWR,SUP-TW-05,PLANNED,200.0,172000.0,-2,2.0,Need 44 in W2 (LT=4w -> release W-2); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-PAS-013,M12 Waterproof Industrial Connector (防水連接器),PAS,SUP-EU-02,PLANNED,600.0,156000.0,-5,2.0,Need 40 in W2 (LT=7w -> release W-5); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-PWR-009,Current-Sense Hall Module (霍爾電流感測器),PWR,SUP-AS-01,PLANNED,400.0,156000.0,-3,3.0,Need 25 in W3 (LT=6w -> release W-3); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-IC-011,CAN-FD & RS485 Transceiver (工業收發器),IC,SUP-TW-06,PLANNED,500.0,145000.0,-7,3.0,Need 168 in W3 (LT=10w -> release W-7); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-PWR-004,Dual-Ball Industrial PWM Fan (工業長壽風扇),PWR,SUP-CN-01,PLANNED,500.0,145000.0,-2,3.0,Need 110 in W3 (LT=5w -> release W-2); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-PWR-010,EMC Line Filter Module 20A (電源濾波模組),PWR,SUP-AS-01,PLANNED,300.0,138000.0,-4,2.0,Need 55 in W2 (LT=6w -> release W-4); expedite/air-freight needed
+PAST_DUE_NEW_PO,Critical,RM-PCB-008,4-Layer Thermal Fan Control PCB (風扇控制板),PCB,SUP-TW-02,PLANNED,300.0,72000.0,-2,3.0,Need 92 in W3 (LT=5w -> release W-2); expedite/air-freight needed
+PULL_IN_EXPEDITE,High,RM-PWR-003,Copper Vapor-Chamber Heatsink (銅均溫板散熱片),PWR,SUP-TW-05,PO-2026-01535,550.0,473000.0,10,8.0,Projected stockout in W8; pull in PO by 2 week(s)
+NEW_PO_RELEASE,High,RM-IC-003,Real-Time Motion MCU 32-bit (運動控制MCU),IC,SUP-US-02,PLANNED,200.0,396000.0,3,15.0,Need 21 in W15 (LT=12w -> release W3); release PO inside 4-week fence
+PULL_IN_EXPEDITE,High,RM-PCB-002,6-Layer Heavy-Copper Power PCB (厚銅電源板),PCB,SUP-TW-01,PO-2026-00693,350.0,392000.0,10,9.0,Projected stockout in W9; pull in PO by 1 week(s)
+NEW_PO_RELEASE,High,RM-IC-002,Isolated Gate Driver IC (隔離閘極驅動IC),IC,SUP-US-02,PLANNED,250.0,362500.0,3,15.0,Need 177 in W15 (LT=12w -> release W3); release PO inside 4-week fence
+CANCEL_PO,High,RM-ECO-001,Legacy Gen-2 16-bit MCU (舊世代控制晶片),ECO,SUP-US-02,PO-2026-02249,300.0,354000.0,4,,ECO Phase-Out item already covered by on-hand (526 >= 4)
+NEW_PO_RELEASE,High,RM-IC-005,650V GaN Power FET (氮化鎵功率電晶體),IC,SUP-JP-01,PLANNED,300.0,336000.0,3,14.0,Need 81 in W14 (LT=11w -> release W3); release PO inside 4-week fence
+NEW_PO_RELEASE,High,RM-IC-005,650V GaN Power FET (氮化鎵功率電晶體),IC,SUP-JP-01,PLANNED,300.0,336000.0,4,15.0,Need 57 in W15 (LT=11w -> release W4); release PO inside 4-week fence
+NEW_PO_RELEASE,High,RM-IC-006,24-bit Precision ADC Sensor IC (高精度ADC),IC,SUP-EU-01,PLANNED,150.0,252000.0,1,14.0,Need 21 in W14 (LT=13w -> release W1); release PO inside 4-week fence
+NEW_PO_RELEASE,High,RM-IC-009,Multi-Rail PMIC Power Mgmt (電源管理IC),IC,SUP-TW-06,PLANNED,500.0,240000.0,4,14.0,Need 35 in W14 (LT=10w -> release W4); release PO inside 4-week fence
+NEW_PO_RELEASE,High,RM-IC-012,Precision MEMS Accelerometer (微機電感測器),IC,SUP-EU-01,PLANNED,200.0,188000.0,2,15.0,Need 76 in W15 (LT=13w -> release W2); release PO inside 4-week fence
+NEW_PO_RELEASE,High,RM-PWR-003,Copper Vapor-Chamber Heatsink (銅均溫板散熱片),PWR,SUP-TW-05,PLANNED,200.0,172000.0,4,8.0,Need 13 in W8 (LT=4w -> release W4); release PO inside 4-week fence
+CANCEL_PO,High,RM-ECO-005,Legacy 24V Linear Transformer (舊款線性變壓器),ECO,SUP-AS-01,PO-2026-02273,300.0,156000.0,4,,ECO Phase-Out item already covered by on-hand (420 >= 4)
+NEW_PO_RELEASE,High,RM-MEC-003,Compact Sheet-Metal DIN Chassis (鋼板導軌機殼),MEC,SUP-CN-01,PLANNED,400.0,136000.0,3,8.0,Need 18 in W8 (LT=5w -> release W3); release PO inside 4-week fence
+NEW_PO_RELEASE,High,RM-MEC-005,EMI Conductive Silicone Gasket (導電防塵墊圈),MEC,SUP-TW-04,PLANNED,2000.0,130000.0,4,8.0,Need 134 in W8 (LT=4w -> release W4); release PO inside 4-week fence
+NEW_PO_RELEASE,High,RM-PAS-001,High-Cap Ceramic MLCC 22uF (高容積層電容),PAS,SUP-JP-02,PLANNED,8000.0,112000.0,4,10.0,Need 166 in W10 (LT=6w -> release W4); release PO inside 4-week fence
+NEW_PO_RELEASE,High,RM-MEC-008,Industrial Shock-Absorb Carton (防震出口紙箱),MEC,SUP-TW-04,PLANNED,1000.0,110000.0,4,8.0,Need 120 in W8 (LT=4w -> release W4); release PO inside 4-week fence
+PUSH_OUT,Medium,RM-PWR-002,Isolated DC-DC Brick 48V-12V (隔離電源磚),PWR,SUP-AS-01,PO-2026-01481,800.0,736000.0,3,16.0,Inventory before PO covers >4w excess; defer from W3 to W16 to save cash
+PUSH_OUT,Medium,RM-PWR-002,Isolated DC-DC Brick 48V-12V (隔離電源磚),PWR,SUP-AS-01,PO-2026-01482,800.0,736000.0,9,16.0,Inventory before PO covers >4w excess; defer from W9 to W16 to save cash
+PUSH_OUT,Medium,RM-IC-008,Industrial NVMe Flash 256GB (工業快閃記憶體),IC,SUP-KR-01,PO-2026-00399,400.0,616000.0,3,16.0,Inventory before PO covers >4w excess; defer from W3 to W16 to save cash
+PUSH_OUT,Medium,RM-IC-008,Industrial NVMe Flash 256GB (工業快閃記憶體),IC,SUP-KR-01,PO-2026-00400,400.0,616000.0,10,16.0,Inventory before PO covers >4w excess; defer from W10 to W16 to save cash
+PUSH_OUT,Medium,RM-IC-010,SiC Schottky Diode Array (碳化矽二極體),IC,SUP-JP-01,PO-2026-00499,700.0,504000.0,3,16.0,Inventory before PO covers >4w excess; defer from W3 to W16 to save cash
+PUSH_OUT,Medium,RM-IC-010,SiC Schottky Diode Array (碳化矽二極體),IC,SUP-JP-01,PO-2026-00500,700.0,504000.0,10,16.0,Inventory before PO covers >4w excess; defer from W10 to W16 to save cash
+PUSH_OUT,Medium,RM-PCB-003,8-Layer Motion Control PCB (8層驅動板),PCB,SUP-TW-02,PO-2026-00724,200.0,276000.0,3,16.0,Inventory before PO covers >4w excess; defer from W3 to W16 to save cash
+PUSH_OUT,Medium,RM-PCB-003,8-Layer Motion Control PCB (8層驅動板),PCB,SUP-TW-02,PO-2026-00725,200.0,276000.0,8,16.0,Inventory before PO covers >4w excess; defer from W8 to W16 to save cash
+PUSH_OUT,Medium,RM-PWR-007,Precision Servo Encoder Coupling (編碼器聯軸器),PWR,SUP-JP-03,PO-2026-01722,350.0,259000.0,4,16.0,Inventory before PO covers >4w excess; defer from W4 to W16 to save cash
+PUSH_OUT,Medium,RM-PWR-007,Precision Servo Encoder Coupling (編碼器聯軸器),PWR,SUP-JP-03,PO-2026-01723,350.0,259000.0,10,16.0,Inventory before PO covers >4w excess; defer from W10 to W16 to save cash
+PUSH_OUT,Medium,RM-MEC-002,Die-Cast IP65 Sensor Housing (壓鑄防水外殼),MEC,SUP-TW-04,PO-2026-01938,400.0,232000.0,3,16.0,Inventory before PO covers >4w excess; defer from W3 to W16 to save cash
+PUSH_OUT,Medium,RM-PAS-007,High-Density Board-to-Board Conn (高密度連接器),PAS,SUP-EU-02,PO-2026-01169,1500.0,210000.0,3,8.0,Inventory before PO covers >4w excess; defer from W3 to W8 to save cash
+PUSH_OUT,Medium,RM-PAS-006,Industrial RJ45 MagJack Dual (雙孔網路座),PAS,SUP-EU-02,PO-2026-01147,1250.0,206250.0,3,6.0,Inventory before PO covers >4w excess; defer from W3 to W6 to save cash
+PUSH_OUT,Medium,RM-PCB-005,4-Layer Low-Noise Sensor PCB (4層感測板),PCB,SUP-TW-01,PO-2026-00804,400.0,176000.0,3,16.0,Inventory before PO covers >4w excess; defer from W3 to W16 to save cash
+PUSH_OUT,Medium,RM-PCB-005,4-Layer Low-Noise Sensor PCB (4層感測板),PCB,SUP-TW-01,PO-2026-00805,400.0,176000.0,9,16.0,Inventory before PO covers >4w excess; defer from W9 to W16 to save cash
+PUSH_OUT,Medium,RM-MEC-010,Heavy-Duty Wall Mount Frame (重載壁掛架),MEC,SUP-CN-01,PO-2026-02243,800.0,168000.0,2,16.0,Inventory before PO covers >4w excess; defer from W2 to W16 to save cash
+PUSH_OUT,Medium,RM-PAS-005,TVS Surge Protection Array (突波保護器),PAS,SUP-TW-07,PO-2026-01116,4000.0,144000.0,3,8.0,Inventory before PO covers >4w excess; defer from W3 to W8 to save cash
+PUSH_OUT,Medium,RM-PAS-010,EMI Common-Mode Choke (共模濾波電感),PAS,SUP-TW-07,PO-2026-01230,2500.0,135000.0,4,8.0,Inventory before PO covers >4w excess; defer from W4 to W8 to save cash
+PUSH_OUT,Medium,RM-PAS-009,Industrial Crystal Oscillator 25MHz (石英振盪器),PAS,SUP-JP-02,PO-2026-01212,3000.0,126000.0,4,9.0,Inventory before PO covers >4w excess; defer from W4 to W9 to save cash
+PUSH_OUT,Medium,RM-PAS-002,Automotive MLCC 10uF 50V (車規電容),PAS,SUP-JP-02,PO-2026-01006,10000.0,110000.0,2,5.0,Inventory before PO covers >4w excess; defer from W2 to W5 to save cash

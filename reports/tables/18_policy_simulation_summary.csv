@@ -1,0 +1,5 @@
+policy,revenue_fill_rate_pct,unit_fill_rate_pct,high_margin_fill_rate_pct,lost_revenue_3yr_ntd,avg_inventory_ntd,dio_days,avg_excess_16w_ntd,ending_excess_16w_ntd,po_orders_placed,expedited_pos
+P1_Static_Textbook_MRP,92.86,92.86,92.91,96766500.0,14555150.23,31.9,480849.94,728646.18,2237,0
+P2_Empirical_LT_SafetyStock,95.44,95.88,95.1,61816500.0,16229603.97,34.6,472203.94,691515.24,2300,0
+P3_Dynamic_MRP_TOC_CTB,98.37,98.0,98.75,22030500.0,16542945.23,34.1,493725.22,690851.22,2347,109
+P4_Supplier_LT_MOQ_Program,96.62,96.7,96.69,45844000.0,15498028.77,32.6,484173.13,690851.22,2482,69
