@@ -2,21 +2,23 @@
 
 > **Purpose:** Shared single-source-of-truth handoff between **Antigravity** and **Claude** so both agents can audit, extend, and complete Phases 3–4 without drifting on definitions, file paths, or verified numbers.
 >
-> **Last revised:** 2026-12-08 (Claude audit). Changes vs. previous version: fixed gating-IC leverage range and gating-IC count; corrected the `+3w IC Lead-Time Shock` (it previously only scaled late-delivery tails); added 20-seed paired robustness for P3 vs P4; added `moea`, `stress_test` and `seed_robustness_p3_vs_p4` blocks to `summary_kpis.json`; added §4 *Model Assumptions & Limitations*.
+> **Last revised:** 2026-12-08 (Claude, after release). Repo is pushed and the dashboard is live (§1, §7). Earlier audit changes on the same date: fixed gating-IC leverage range and gating-IC count; corrected the `+3w IC Lead-Time Shock` (it previously only scaled late-delivery tails); added 20-seed paired robustness for P3 vs P4; added `moea`, `stress_test` and `seed_robustness_p3_vs_p4` blocks to `summary_kpis.json`; added §4 *Model Assumptions & Limitations*.
 
 ---
 
-## 1. Current Status (Phase 1–4 Complete — Ready for Final Review & Git Push)
+## 1. Current Status (Phase 1–4 Complete — Released)
 
 - **Repo path:** `c:\Users\haven\OneDrive\Documents\GitHub\taiwan-electronics-mrp-control-tower`
 - **Python venv (local):** `.venv\Scripts\python.exe` (Python 3.15 + `pytest 9.2.0` + `duckdb 2.0.0` + `pandas 3.1.0` + `openpyxl 3.1.5` + `matplotlib 3.11.2`)
 - **Verification status:**
   - `.venv\Scripts\python.exe scripts\download_data.py` — **4/4 official MOEA CSVs downloaded** with SHA-256 manifest in `data/raw/manifest.json`.
   - `.venv\Scripts\python.exe scripts\build_pipeline.py` — **Passed cleanly**, generates `data/processed/erp_mrp.duckdb`, 8 ERP CSVs, **22** analytical tables in `reports/tables/` (incl. `22_seed_robustness_p3_vs_p4.csv`), and `data/processed/summary_kpis.json`.
-  - `.venv\Scripts\python.exe -m pytest -v` — **9/9 tests PASSED**.
+  - `.venv\Scripts\python.exe -m pytest -v` — **10/10 tests PASSED**.
   - Phase 3 & 4 deliverables built and cross-QA verified: 7 figures (300 DPI), executed `notebooks/taiwan_mrp_control_tower.ipynb`, 11-tab `reports/Taiwan_MRP_Control_Tower_Workbench.xlsx` with 15 live cross-sheet Excel formulas, zero-CDN bilingual EN/繁體中文 `dashboard/`, `README.md`, `requirements.lock`, `.github/workflows/ci.yml`, and `.github/workflows/pages.yml`.
-- **Remaining deployment step (user action):**
-  - Git repository is initialized locally (`git init` complete). Commit & push to `https://github.com/Haven-Pham/taiwan-electronics-mrp-control-tower` and enable GitHub Pages (`Source: GitHub Actions`).
+- **Released:**
+  - Repo: `https://github.com/Haven-Pham/taiwan-electronics-mrp-control-tower` (branch `main`, latest commit `e2940fb`).
+  - Live dashboard: `https://haven-pham.github.io/taiwan-electronics-mrp-control-tower/` (GitHub Pages, `Source: GitHub Actions`).
+  - Both workflows green on `e2940fb`: `Reproducibility check` (`ci.yml`) and `Deploy Control Tower Dashboard` (`pages.yml`).
 
 ---
 
@@ -113,18 +115,18 @@ Source: `summary_kpis.json → simulation_comparison` / `18_policy_simulation_su
 ## 5. Recommended Audit Checklist (status after 2026-12-08 audit)
 
 1. **Domain realism review (Taiwan 生管 / 物控 / Operational Planner lens):**
-   - Terminology: `齊套率` is mainland-China usage; Taiwan 生管 typically says **`齊料率`** (or `備料齊料`). ✅ This doc and the `ctb_allocator.py` docstring (`工單齊料率`) now use 齊料率; ⏳ Phase 4 dashboard labels must use the same term — confirm with a Taiwan practitioner if possible. Others (`生管`, `物控`, `缺料預警`, `呆滯料`, `提前交貨 Pull-in`, `展延交期 Push-out`, `存貨率`) are fine.
+   - Terminology: `齊套率` is mainland-China usage; Taiwan 生管 typically says **`齊料率`** (or `備料齊料`). ✅ This doc, the `ctb_allocator.py` docstring (`工單齊料率`) and the dashboard zh-Hant labels all use 齊料率 (no `齊套` left in the repo). Optional: confirm with a Taiwan practitioner. Others (`生管`, `物控`, `缺料預警`, `呆滯料`, `提前交貨 Pull-in`, `展延交期 Push-out`, `存貨率`) are fine.
 2. **Edge-case & methodology review:**
    - ✅ `simulator.py` stress shock corrected; P3/P4 trade-off and seed robustness documented (§3.1–3.3); assumptions disclosed (§4).
    - ✅ `mrp_engine.py`: lot-for-lot + MOQ/order-multiple sizing is correct and balance invariants hold. **Fixed** MOQ-excess metric (now incremental vs. lot-for-lot shadow plan, §3) and pull-in logic (only POs needed to cover a projected negative balance get a message; recommended week = first week that PO is actually needed, e.g. `RM-IC-002`'s 2nd PO → W4 not W1). Known simplification: safety stock is only restored in weeks with gross demand.
    - ✅ `ctb_allocator.py` TOC: tie-breaks are deterministic (score → priority rank → price → `wo_id`). The score `price / Σ qty_per of scarce parts` mixes units across parts; a units-consistent alternative (`price / max(qty_per / scarce pool)`) was tested and unlocked **less** revenue (NT$107.03M vs NT$108.04M), so the current heuristic is kept and should be described as a greedy within-week heuristic, not an optimum. Gating leverage denominator fixed (see §3).
-   - ⏳ Sanity-check generator realism: 52 of 102 action messages are `PAST_DUE_NEW_PO` and 34/60 parts stock out within 16 weeks — defensible for a post-surge plant, but the README should explain why the snapshot is this stressed.
+   - ✅ Generator realism: 52 of 102 action messages are `PAST_DUE_NEW_PO` and 34/60 parts stock out within 16 weeks. The README now explains that the `2026-09-28` snapshot sits at the tail of a steep order surge.
 3. **SQL review (`sql/01_schema_erp.sql` → `05_eo_aging.sql`):**
    - ✅ Refactored: one recursive CTE (`vw_bom_paths`) feeds `vw_bom_exploded` and `vw_mrp_weekly_gross_req` (was duplicated); no `ORDER BY` inside views (consumers sort in `warehouse.py`); dates/horizon come from `erp_run_params` (no hard-coded `2026-09-28`); explicit table aliases and column lists (no `gr.*`); E&O reserve CASE computed once. **Fixed** `open_po_16w_qty`, which previously summed all open POs including those due beyond the 16-week horizon (affects `21_sql_supply_coverage.csv`). SQL ↔ Python reconciliation tests still pass exactly.
 
 ---
 
-## 6. Next Deliverables — Phase 3 & Phase 4 Roadmap
+## 6. Phase 3 & Phase 4 Deliverables (✅ all built and released; kept as the spec)
 
 ### Phase 3: Analysis Notebook, Figures & Excel Planner Workbench
 - `notebooks/taiwan_mrp_control_tower.ipynb` + `scripts/run_notebook.py`
@@ -140,8 +142,26 @@ Source: `summary_kpis.json → simulation_comparison` / `18_policy_simulation_su
   - Executive Summary sheet + live-formula Planner Workbench tabs (`MRP_Action_Queue`, `CTB_Work_Orders`, `Gating_Parts`, `Supplier_Scorecard`, `EO_Aging_Matrix`, `Policy_Simulation`, `Seed_Robustness`, `MOEA_Macro_Cycle`), plus an `Assumptions` tab mirroring §4.
 
 ### Phase 4: Bilingual Control Tower Dashboard, README & CI/Pages
-- `git init` + remote first (see §1 infra gaps), and pin dependencies.
+- ✅ `git init` + remote, dependencies pinned in `requirements.lock`.
 - `scripts/build_dashboard.py` → `dashboard/data.json` + static `dashboard/{index.html,style.css,app.js}` (English / 繁體中文 toggle, interactive CTB policy switch, PO Action Queue filter, E&O Aging drill-down, Policy Stress-Test explorer).
 - `.github/workflows/pages.yml` for GitHub Pages deployment.
 - `README.md` (concise, evidence-first narrative matching `taiwan-trade-supply-chain-analysis` and `taiwan-distribution-network-optimization`), including the §4 limitations.
 - Final cross-QA verifying every single figure matches across `summary_kpis.json` ↔ DuckDB SQL ↔ Notebook ↔ Excel ↔ Dashboard ↔ `README.md`.
+
+---
+
+## 7. Release & Live Dashboard Verification (2026-12-08)
+
+- **Commits on `main`:** `b451664` initial build → `0a4d99a` MOQ-excess, pull-in and gating-leverage fixes + SQL view refactor → `6e071d3` GitHub Actions upgraded to `checkout@v7`, `setup-python@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5` (Node 24 runtime) → `e2940fb` dashboard UI fixes.
+- **Dashboard UI fixes (`e2940fb`):**
+  - Horizontal bar charts (`svgHBar`): right padding 92 → 132 px so value labels are no longer clipped.
+  - Seed-robustness table: `compact wrap-head` layout, scenario names without underscores, CIs on a smaller sub-line (`.ci`), so the DIO columns fit on desktop.
+  - Planner reason column wraps (`td.wrap.reason`, min-width 260 px) instead of being cut off.
+  - Work-order table title says "showing first 80" (zh: 顯示前 80 筆) when more than 80 rows match. `Full_CTB = 80` in the filter is this display cap; the true count is 86.
+  - Inline SVG data-URI favicon (removes the `/favicon.ico` 404).
+- **Deploy note:** the first `pages.yml` run on `e2940fb` failed in `deploy-pages` with "No artifacts named github-pages were found / Fetching artifact metadata failed" although the upload step passed. This is a transient GitHub-side error; **Re-run all jobs** fixed it (attempt 2). `0a4d99a` needed the same treatment. Do not change the workflow for this.
+- **Live checks (headless Chrome via CDP):**
+  - `dashboard/app.js`, `style.css` and `index.html` served by Pages are byte-identical to `git show HEAD:dashboard/<file>` (compare against `HEAD`, not the CRLF working copy on Windows).
+  - Desktop 1440 px EN/light and zh-Hant/dark, mobile 390 px: `0` JS/console/network errors, `0` page overflow, no `undefined`/`NaN`, no doubled parentheses, no clipped tables on desktop. On mobile, wide tables scroll inside their own `.table-wrap`.
+  - Interactions: all 3 CTB rules and all 3 stress scenarios redraw their charts; WO status filter (Blocked 66, Partial 12), action-type and commodity filters sum to the `102` messages (`NT$48.77M`).
+- **Data policy:** `data/raw/` and `data/processed/` are committed so CI and the notebook run without network access.
