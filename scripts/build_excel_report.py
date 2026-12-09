@@ -142,9 +142,10 @@ def build_workbook() -> Path:
     c_roi = len(gating.columns) + 1
     ws_gate.cell(1, c_roi, "formula_rev_per_ntd_expedite").fill = NAVY_FILL
     ws_gate.cell(1, c_roi).font = HEADER_FONT
-    # Col G (7) = primary_blocked_revenue_ntd, Col H (8) = expedite_material_cost_ntd
+    # Col G (7) = primary_blocked_revenue_ntd, Col I (9) = primary_expedite_cost_ntd
+    # (expediting the part on the WOs it primarily gates; same definition as revenue_per_ntd_expedite)
     for r in range(2, gate_last + 1):
-        c = ws_gate.cell(r, c_roi, f"=IF(H{r}>0, G{r}/H{r}, 0)")
+        c = ws_gate.cell(r, c_roi, f"=IF(I{r}>0, G{r}/I{r}, 0)")
         c.number_format = '0.00"x"'
         c.font = BODY_FONT
         c.border = THIN_BORDER
@@ -206,6 +207,9 @@ def build_workbook() -> Path:
     det_start = rc_last + 3
     ws_eo.cell(det_start - 1, 1, "C. Item-Level E&O, ABC-XYZ & Days of Supply (DOS)").font = SECTION_FONT
     _write_table(ws_eo, eo_items, start_row=det_start, freeze_cell=None)
+    # TOTAL row holds NT$ sums wider than the per-bucket values; keep them from showing as ####
+    for cl in ("C", "D"):
+        ws_eo.column_dimensions[cl].width = max(ws_eo.column_dimensions[cl].width or 0, 17)
 
     # 8. Policy_Simulation (4-policy summary + 9-row stress test)
     pol = pd.read_csv(TABLES / "18_policy_simulation_summary.csv")
@@ -222,20 +226,19 @@ def build_workbook() -> Path:
     ws_rob = wb.create_sheet("Seed_Robustness")
     ws_rob.cell(1, 1, "20-Seed Paired CRN Robustness: P4 (LT & MOQ Program) vs. P3 (Dynamic MRP + TOC CTB)").font = SECTION_FONT
     _, rob_last = _write_table(ws_rob, rob, start_row=2, freeze_cell=None)
-    # Add 2 live verification columns checking mean delta = P4 - P3
+    # Add 2 live checks: the paired mean delta (E, K) must equal P4 mean - P3 mean.
+    # The means are stored rounded (fill 2 dp, DIO 1 dp), so allow that rounding error.
     c_chk_f = len(rob.columns) + 1
     c_chk_d = len(rob.columns) + 2
-    ws_rob.cell(2, c_chk_f, "formula_fill_delta_pp").fill = NAVY_FILL
+    ws_rob.cell(2, c_chk_f, "check_fill_delta_vs_means").fill = NAVY_FILL
     ws_rob.cell(2, c_chk_f).font = HEADER_FONT
-    ws_rob.cell(2, c_chk_d, "formula_dio_delta").fill = NAVY_FILL
+    ws_rob.cell(2, c_chk_d, "check_dio_delta_vs_means").fill = NAVY_FILL
     ws_rob.cell(2, c_chk_d).font = HEADER_FONT
     for r in range(3, rob_last + 1):
-        cf = ws_rob.cell(r, c_chk_f, f"=D{r}-C{r}")
-        cf.number_format = "+0.00;-0.00;0.00"
+        cf = ws_rob.cell(r, c_chk_f, f'=IF(ABS((D{r}-C{r})-E{r})<=0.011, "PASS", "FAIL")')
         cf.font = BODY_FONT
         cf.border = THIN_BORDER
-        cd = ws_rob.cell(r, c_chk_d, f"=J{r}-I{r}")
-        cd.number_format = "+0.00;-0.00;0.00"
+        cd = ws_rob.cell(r, c_chk_d, f'=IF(ABS((J{r}-I{r})-K{r})<=0.101, "PASS", "FAIL")')
         cd.font = BODY_FONT
         cd.border = THIN_BORDER
     ws_rob.column_dimensions[get_column_letter(c_chk_f)].width = 20
