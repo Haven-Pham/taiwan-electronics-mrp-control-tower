@@ -2,7 +2,7 @@
 
 > **Purpose:** Shared single-source-of-truth handoff between **Antigravity** and **Claude** so both agents can audit, extend, and complete Phases 3–4 without drifting on definitions, file paths, or verified numbers.
 >
-> **Last revised:** 2026-12-08 (Claude, after release). Repo is pushed and the dashboard is live (§1, §7). Earlier audit changes on the same date: fixed gating-IC leverage range and gating-IC count; corrected the `+3w IC Lead-Time Shock` (it previously only scaled late-delivery tails); added 20-seed paired robustness for P3 vs P4; added `moea`, `stress_test` and `seed_robustness_p3_vs_p4` blocks to `summary_kpis.json`; added §4 *Model Assumptions & Limitations*.
+> **Last revised:** 2026-12-09 (Claude, post-release audit of README, notebook and Excel, §8). Repo is pushed and the dashboard is live (§1, §7). Earlier audit changes on the same date: fixed gating-IC leverage range and gating-IC count; corrected the `+3w IC Lead-Time Shock` (it previously only scaled late-delivery tails); added 20-seed paired robustness for P3 vs P4; added `moea`, `stress_test` and `seed_robustness_p3_vs_p4` blocks to `summary_kpis.json`; added §4 *Model Assumptions & Limitations*.
 
 ---
 
@@ -14,7 +14,7 @@
   - `.venv\Scripts\python.exe scripts\download_data.py` — **4/4 official MOEA CSVs downloaded** with SHA-256 manifest in `data/raw/manifest.json`.
   - `.venv\Scripts\python.exe scripts\build_pipeline.py` — **Passed cleanly**, generates `data/processed/erp_mrp.duckdb`, 8 ERP CSVs, **22** analytical tables in `reports/tables/` (incl. `22_seed_robustness_p3_vs_p4.csv`), and `data/processed/summary_kpis.json`.
   - `.venv\Scripts\python.exe -m pytest -v` — **10/10 tests PASSED**.
-  - Phase 3 & 4 deliverables built and cross-QA verified: 7 figures (300 DPI), executed `notebooks/taiwan_mrp_control_tower.ipynb`, 11-tab `reports/Taiwan_MRP_Control_Tower_Workbench.xlsx` with 15 live cross-sheet Excel formulas, zero-CDN bilingual EN/繁體中文 `dashboard/`, `README.md`, `requirements.lock`, `.github/workflows/ci.yml`, and `.github/workflows/pages.yml`.
+  - Phase 3 & 4 deliverables built and cross-QA verified: 7 figures (300 DPI), executed `notebooks/taiwan_mrp_control_tower.ipynb`, 11-tab `reports/Taiwan_MRP_Control_Tower_Workbench.xlsx` with 362 live formulas (15 cross-sheet KPIs on `Executive_Summary`, the rest in-sheet checks), zero-CDN bilingual EN/繁體中文 `dashboard/`, `README.md`, `requirements.lock`, `.github/workflows/ci.yml`, and `.github/workflows/pages.yml`.
 - **Released:**
   - Repo: `https://github.com/Haven-Pham/taiwan-electronics-mrp-control-tower` (branch `main`, latest commit `e2940fb`).
   - Live dashboard: `https://haven-pham.github.io/taiwan-electronics-mrp-control-tower/` (GitHub Pages, `Source: GitHub Actions`).
@@ -165,3 +165,17 @@ Source: `summary_kpis.json → simulation_comparison` / `18_policy_simulation_su
   - Desktop 1440 px EN/light and zh-Hant/dark, mobile 390 px: `0` JS/console/network errors, `0` page overflow, no `undefined`/`NaN`, no doubled parentheses, no clipped tables on desktop. On mobile, wide tables scroll inside their own `.table-wrap`.
   - Interactions: all 3 CTB rules and all 3 stress scenarios redraw their charts; WO status filter (Blocked 66, Partial 12), action-type and commodity filters sum to the `102` messages (`NT$48.77M`).
 - **Data policy:** `data/raw/` and `data/processed/` are committed so CI and the notebook run without network access.
+
+---
+
+## 8. Post-Release Audit of README, Notebook & Excel (2026-12-09)
+
+- **Commits:** `72a6831` this handoff updated for the release → `6ef61e7` README corrections → `42fd5f9` Excel formula fixes. CI is green on each. Pages did not redeploy, because none of them touched `dashboard/**`.
+- **README (`6ef61e7`):** test count corrected from 9 to 10 (repo tree and Reproducing block); `COUNTA` added to the Excel formula list. Every other figure, table count (22), figure count (7), SQL file count (5) and link was checked against `summary_kpis.json` and the CSV tables and matches.
+- **Notebook:** all 7 code cells executed, `0` errors, `0` stderr output, `7` figures embedded; the markdown narrative matches `summary_kpis.json`.
+- **Excel (`42fd5f9`, `scripts/build_excel_report.py`).** The audit opened the workbook in Microsoft Excel 16 and ran a full recalculation, because openpyxl stores no cached results. Three problems were fixed:
+  1. `Gating_Parts!O` (`formula_rev_per_ntd_expedite`) divided primary blocked revenue by `expedite_material_cost_ntd` (all-WO cost). That reproduced the superseded `5.25×–12.77×` next to the correct `11.39×–18.66×` column. It now divides by `primary_expedite_cost_ntd` (col I) and matches exactly.
+  2. `Seed_Robustness!N:O` recomputed P4 − P3 from the rounded means (e.g. `−2.90` vs the reported paired mean `−2.83`). These are now `check_fill_delta_vs_means` / `check_dio_delta_vs_means` PASS/FAIL cells, with a tolerance equal to the rounding of the stored means (fill `0.011 pp`, DIO `0.101 d`). All 3 scenarios PASS.
+  3. `EO_Aging_Matrix` TOTAL row showed `####` in columns C–D; widened to 17.
+- **After the fix:** the Excel recalculation gives `0` error cells in all 11 tabs. The `CTB_Work_Orders` revenue-conservation check is `0` on all 164 WOs, and `pytest` → `10 passed`.
+- **How to re-run the Excel check:** copy the workbook to a temp folder, open it via the `Excel.Application` COM object, call `CalculateFullRebuild()`, and scan every formula cell's `.Text` for values starting with `#`. Excel 16 is installed on this machine; LibreOffice is not.
