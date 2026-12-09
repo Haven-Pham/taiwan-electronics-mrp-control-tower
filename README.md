@@ -95,7 +95,7 @@ In single-seed `2026` baseline, `P3` lifts fill from `92.86%` (`P1`) → `98.37%
 
 - **[Interactive Control Tower Dashboard](https://haven-pham.github.io/taiwan-electronics-mrp-control-tower/):** Bilingual EN / 繁體中文 dashboard with live CTB policy switch, filterable PO Action Queue, Supplier OTD scatter, E&O aging & recovery levers, and 20-seed stress-test explorer.
 - **[Executed Analysis Notebook](notebooks/taiwan_mrp_control_tower.ipynb):** Full reasoning, DuckDB SQL queries, tables, and embedded charts.
-- **[Excel Planner Workbench](reports/Taiwan_MRP_Control_Tower_Workbench.xlsx):** 11 tabs with live cross-sheet Excel formulas (`COUNTIF`, `SUMIF`, `SUM`, `IF`), embedded hero chart, and explicit `Assumptions` tab.
+- **[Excel Planner Workbench](reports/Taiwan_MRP_Control_Tower_Workbench.xlsx):** 11 tabs with live cross-sheet Excel formulas (`COUNTA`, `COUNTIF`, `SUMIF`, `SUM`, `IF`), embedded hero chart, and explicit `Assumptions` tab.
 - **[DuckDB SQL Layer](sql/):** 5 ERP SQL scripts (`01_schema_erp.sql` → `05_eo_aging.sql`), including Recursive CTE BOM explosion.
 - **[Figures](reports/figures/) and [22 Result Tables](reports/tables/).**
 
@@ -113,14 +113,14 @@ In single-seed `2026` baseline, `P3` lifts fill from `92.86%` (`P1`) → `98.37%
 ├── scripts/              Download, pipeline, figures, notebook, Excel workbench, and dashboard builders
 ├── sql/                  5 DuckDB ERP SQL scripts (schema, Recursive BOM, CTB, Supplier OTD, E&O)
 ├── src/mrp_tower/        Modular Python package (sources, macro_cycle, erp_generator, mrp_engine, ctb_allocator, supplier_eo, simulator, warehouse)
-└── tests/                9 pytest unit tests & SQL-to-Python reconciliation proofs
+└── tests/                10 pytest unit tests & SQL-to-Python reconciliation proofs
 ```
 
 ## Reproducing
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                     # 9 unit & DuckDB SQL reconciliation tests (~35 s)
+python -m pytest -q                     # 10 unit & DuckDB SQL reconciliation tests (~35 s)
 
 python scripts/download_data.py         # optional: refresh the 4 official MOEA CSVs
 python scripts/build_pipeline.py        # full ERP + DuckDB + 20-seed robustness (~3 min)
