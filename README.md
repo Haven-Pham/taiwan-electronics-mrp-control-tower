@@ -6,7 +6,7 @@
 ![DuckDB SQL](https://img.shields.io/badge/DuckDB-SQL-FFF000?logoColor=black)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
 
-**[Open the interactive Control Tower](https://haven-pham.github.io/taiwan-electronics-mrp-control-tower/)** (English / 繁體中文, zero external CDN dependencies)
+**[Open the interactive Control Tower](https://haven-pham.github.io/taiwan-electronics-mrp-control-tower/)** (English / 繁體中文, zero external CDN dependencies) · [繁體中文摘要](#繁體中文摘要)
 
 ## Overview
 
@@ -129,3 +129,12 @@ python scripts/run_notebook.py          # rebuild & execute notebook
 python scripts/build_excel_report.py    # rebuild Excel Planner Workbench
 python scripts/build_dashboard.py       # rebuild dashboard/data.json
 ```
+
+## 繁體中文摘要
+
+本專案以 Python 與 DuckDB SQL 建構台灣電子／半導體設備次組裝工廠的控制塔：多階 BOM 展開、分期 MRP 行動訊息、工單齊料率分配、供應商準交率與安全庫存拆解、呆滯料帳齡，以及 156 週策略模擬。經濟部統計處的外銷訂單、生產指數與存貨率為真實資料；工廠本身為依真實景氣循環驅動的確定性模型，因此結果屬方案比較，而非特定公司的實績。
+
+- **齊料分配：** 在相同供給下改以瓶頸 IC 的單位產出分配，比先到先分多釋放新台幣 329 萬元營收（51.60% → 53.22%），無需額外支出；4 顆主要卡料 IC 造成全部主要受阻營收。
+- **供應商風險：** 2,193 筆歷史採購的準交率為 76.97%；95% 服務水準所需的新台幣 989 萬元安全庫存中，70.4%（696 萬元）來自供應商交期不穩，而非需求波動。
+- **呆滯料：** 39.1%（新台幣 1,326 萬元）庫存帳齡超過 180 天，需提列 983 萬元呆滯料準備。
+- **策略模擬（20 組配對隨機情境）：** P3 的訂單滿足率最高（基準平均 96.71%）；P4 在各壓力情境下少 2.72–2.83 天庫存，滿足率低 0.39–0.65 個百分點，沒有一方能兩者兼得。
