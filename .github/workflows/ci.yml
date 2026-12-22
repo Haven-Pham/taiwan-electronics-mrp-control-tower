@@ -24,4 +24,5 @@ jobs:
         run: |
           python scripts/generate_figures.py
           python scripts/build_excel_report.py
+          python scripts/build_vba_workbook.py --out /tmp/MRP_Planner_Macro.xlsm
           python scripts/build_dashboard.py

@@ -96,6 +96,8 @@ In single-seed `2026` baseline, `P3` lifts fill from `92.86%` (`P1`) → `98.37%
 - **[Interactive Control Tower Dashboard](https://haven-pham.github.io/taiwan-electronics-mrp-control-tower/):** Bilingual EN / 繁體中文 dashboard with live CTB policy switch, filterable PO Action Queue, Supplier OTD scatter, E&O aging & recovery levers, and 20-seed stress-test explorer.
 - **[Executed Analysis Notebook](notebooks/taiwan_mrp_control_tower.ipynb):** Full reasoning, DuckDB SQL queries, tables, and embedded charts.
 - **[Excel Planner Workbench](reports/Taiwan_MRP_Control_Tower_Workbench.xlsx):** 11 tabs with live cross-sheet Excel formulas (`COUNTA`, `COUNTIF`, `SUMIF`, `SUM`, `IF`), embedded hero chart, and explicit `Assumptions` tab.
+- **[Excel Macro Planner](reports/MRP_Planner_Macro.xlsm):** one button reruns the 16-week MRP in VBA ([source](vba/modMRP.bas)) and lists shortages (`缺料表`), PO actions and slow-moving stock (`呆滯料`). Change the inputs and run it again. Tests check that its results equal the Python pipeline. If Windows blocks the macro, open the file's Properties and tick **Unblock**.
+- **[SAP mapping](docs/SAP_MAPPING.md):** which SAP transaction, exception message and field matches each step (study notes, not hands-on SAP experience).
 - **[DuckDB SQL Layer](sql/):** 5 ERP SQL scripts (`01_schema_erp.sql` → `05_eo_aging.sql`), including Recursive CTE BOM explosion.
 - **[Figures](reports/figures/) and [22 Result Tables](reports/tables/).**
 
@@ -107,26 +109,28 @@ In single-seed `2026` baseline, `P3` lifts fill from `92.86%` (`P1`) → `98.37%
 ├── data/
 │   ├── raw/              4 official MOEA CSV snapshots + SHA-256 manifest.json
 │   └── processed/        ERP CSVs, DuckDB database (erp_mrp.duckdb), and summary_kpis.json
-├── docs/                 Agent handoff and audit specification (AGENT_HANDOFF.md)
+├── docs/                 SAP mapping (SAP_MAPPING.md) and agent handoff (AGENT_HANDOFF.md)
 ├── notebooks/            Executed analysis notebook (taiwan_mrp_control_tower.ipynb)
-├── reports/              Excel Planner Workbench, 7 figures (300 DPI), and 22 CSV tables
+├── reports/              Excel Planner Workbench, Excel macro planner (.xlsm), 7 figures (300 DPI), and 22 CSV tables
 ├── scripts/              Download, pipeline, figures, notebook, Excel workbench, and dashboard builders
 ├── sql/                  5 DuckDB ERP SQL scripts (schema, Recursive BOM, CTB, Supplier OTD, E&O)
 ├── src/mrp_tower/        Modular Python package (sources, macro_cycle, erp_generator, mrp_engine, ctb_allocator, supplier_eo, simulator, warehouse)
-└── tests/                10 pytest unit tests & SQL-to-Python reconciliation proofs
+├── tests/                18 pytest tests, including SQL-to-Python and VBA-to-Python reconciliation
+└── vba/                  VBA source of the Excel macro (modMRP.bas)
 ```
 
 ## Reproducing
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                     # 10 unit & DuckDB SQL reconciliation tests (~35 s)
+python -m pytest -q                     # 18 unit, DuckDB SQL and VBA reconciliation tests (~50 s)
 
 python scripts/download_data.py         # optional: refresh the 4 official MOEA CSVs
 python scripts/build_pipeline.py        # full ERP + DuckDB + 20-seed robustness (~3 min)
 python scripts/generate_figures.py      # 7 figures (300 DPI)
 python scripts/run_notebook.py          # rebuild & execute notebook
 python scripts/build_excel_report.py    # rebuild Excel Planner Workbench
+python scripts/build_vba_workbook.py --run   # rebuild the macro workbook and run it (Windows + Excel)
 python scripts/build_dashboard.py       # rebuild dashboard/data.json
 ```
 
@@ -138,3 +142,4 @@ python scripts/build_dashboard.py       # rebuild dashboard/data.json
 - **供應商風險：** 2,193 筆歷史採購的準交率為 76.97%；95% 服務水準所需的新台幣 989 萬元安全庫存中，70.4%（696 萬元）來自供應商交期不穩，而非需求波動。
 - **呆滯料：** 39.1%（新台幣 1,326 萬元）庫存帳齡超過 180 天，需提列 983 萬元呆滯料準備。
 - **策略模擬（20 組配對隨機情境）：** P3 的訂單滿足率最高（基準平均 96.71%）；P4 在各壓力情境下少 2.72–2.83 天庫存，滿足率低 0.39–0.65 個百分點，沒有一方能兩者兼得。
+- **Excel VBA 工具：** 按一個按鈕即可重算 16 週 MRP，產出缺料表、採購行動清單與呆滯料清單，結果與 Python 版本一致；另附 [SAP 交易代碼對照](docs/SAP_MAPPING.md)（學習整理，非 SAP 實務經驗）。
