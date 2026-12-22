@@ -1,5 +1,7 @@
 # Taiwan Electronics MRP, Clear-to-Build (齊料率) & E&O (呆滯料) Control Tower
 
+![Animated illustration: Bill of materials, MRP run, shipment](https://raw.githubusercontent.com/Haven-Pham/Haven-Pham/main/assets/scenes/taiwan-electronics-mrp-control-tower.svg)
+
 [![Reproducibility check](https://github.com/Haven-Pham/taiwan-electronics-mrp-control-tower/actions/workflows/ci.yml/badge.svg)](https://github.com/Haven-Pham/taiwan-electronics-mrp-control-tower/actions/workflows/ci.yml)
 [![Dashboard](https://github.com/Haven-Pham/taiwan-electronics-mrp-control-tower/actions/workflows/pages.yml/badge.svg)](https://haven-pham.github.io/taiwan-electronics-mrp-control-tower/)
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB)
