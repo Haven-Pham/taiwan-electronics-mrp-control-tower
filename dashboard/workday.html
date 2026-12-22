@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A planner's day</title>
+  <meta name="description" content="A material planner's daily checklist as a small animated factory: eight stations, from master data to the evening truck." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 29 10v13L16 30 3 23V10z' fill='%231D4E89'/%3E%3Cpath d='M3 10l13 7 13-7M16 17v13' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+  <script>
+    try { const s = JSON.parse(localStorage.getItem("mrp-workday") || "{}"); if (s.theme) document.documentElement.dataset.theme = s.theme; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="workday.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1 data-t="title"></h1>
+      <p id="today"></p>
+    </div>
+    <div class="score" aria-live="polite">
+      <div class="bar"><i id="bar"></i></div>
+      <span id="score"></span>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Language">
+        <button id="lang-en" data-lang="en">EN</button><button id="lang-zh" data-lang="zh">繁中</button><button id="lang-vi" data-lang="vi">VI</button>
+      </div>
+      <button id="theme" class="plain"></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="stage" aria-label="Factory">
+      <svg id="scene" role="img" aria-labelledby="scene-title"><title id="scene-title"></title><g id="world"></g></svg>
+      <button id="overview" class="plain"></button>
+      <div id="party" aria-live="polite" hidden><strong data-t="doneTitle"></strong><span data-t="doneText"></span></div>
+    </section>
+
+    <aside id="panel">
+      <p class="count" id="count"></p>
+      <h2 id="name"></h2>
+      <p id="why"></p>
+      <ul id="tasks"></ul>
+      <form id="add">
+        <label for="own" data-t="own"></label>
+        <div><input id="own" maxlength="90" autocomplete="off" /><button class="plain" data-t="add"></button></div>
+      </form>
+      <div class="fact"><b id="fact"></b><span id="fact-text"></span></div>
+      <dl id="where"></dl>
+      <div class="week">
+        <span id="streak"></span>
+        <div id="days"></div>
+      </div>
+      <p class="small"><span data-t="note"></span> <a href="index.html" data-t="tower"></a></p>
+    </aside>
+  </main>
+
+  <nav aria-label="Steps">
+    <button id="prev" class="plain"></button>
+    <ol id="steps"></ol>
+    <button id="next"></button>
+  </nav>
+
+  <script src="workday-data.js"></script>
+  <script src="workday.js"></script>
+</body>
+</html>

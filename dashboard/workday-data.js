@@ -1,0 +1,1 @@
+window.WORKDAY = {"bom_lines": 115, "open_pos": 86, "parts": 60, "weeks": 16, "short_parts": 34, "actions": 102, "new_po": 64, "pull_in": 16, "push_out": 20, "cancel": 2, "full_ctb_pct": 52.44, "slow_pct": 39.08, "otd_pct": 76.97, "balance_part": "RM-PCB-001", "balance": [40, -37, -119, 245, 155, 76, -19, 349, 263, 190, 112, 26, -45, -111, -191, -191]};

@@ -1,6 +1,7 @@
 """Unit tests and mathematical invariant checks for taiwan-electronics-mrp-control-tower."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -202,3 +203,20 @@ def test_moq_excess_is_incremental_vs_lot_for_lot(erp):
 
     pulls = actions[actions["action_type"] == "PULL_IN_EXPEDITE"]
     assert (pulls["recommended_week"] < pulls["current_week"]).all()
+
+
+def test_workday_page_numbers_match_sources():
+    """dashboard/workday.html shows only numbers that the pipeline produced."""
+    text = (ROOT / "dashboard" / "workday-data.js").read_text(encoding="utf-8")
+    day = json.loads(text.removeprefix("window.WORKDAY = ").rstrip().rstrip(";"))
+    kpis = json.loads((ROOT / "data" / "processed" / "summary_kpis.json").read_text(encoding="utf-8"))
+    actions = pd.read_csv(ROOT / "reports" / "tables" / "06_po_action_messages.csv")
+    summary = pd.read_csv(ROOT / "reports" / "tables" / "05_mrp_item_summary.csv").set_index("item_id")
+    grid = pd.read_csv(ROOT / "reports" / "tables" / "04_mrp_weekly_grid.csv")
+
+    assert day["new_po"] + day["pull_in"] + day["push_out"] + day["cancel"] == day["actions"] == len(actions)
+    assert day["short_parts"] == kpis["mrp"]["items_with_shortage_no_plan"]
+    assert day["otd_pct"] == kpis["supplier_and_ss"]["overall_otd_pct"]
+    part = grid[grid["item_id"] == day["balance_part"]].sort_values("week")
+    want = summary.loc[day["balance_part"], "on_hand_qty"] + (part["scheduled_receipts"] - part["gross_req"]).cumsum()
+    assert day["balance"] == [round(v) for v in want]

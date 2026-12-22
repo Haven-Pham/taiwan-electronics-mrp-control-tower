@@ -94,6 +94,7 @@ In single-seed `2026` baseline, `P3` lifts fill from `92.86%` (`P1`) → `98.37%
 ## Deliverables
 
 - **[Interactive Control Tower Dashboard](https://haven-pham.github.io/taiwan-electronics-mrp-control-tower/):** Bilingual EN / 繁體中文 dashboard with live CTB policy switch, filterable PO Action Queue, Supplier OTD scatter, E&O aging & recovery levers, and 20-seed stress-test explorer.
+- **[A planner's day](https://haven-pham.github.io/taiwan-electronics-mrp-control-tower/workday.html):** the daily MRP routine as an animated factory with eight stations. Tick the tasks, add your own, and the lights turn green (EN / 繁體中文 / Tiếng Việt).
 - **[Executed Analysis Notebook](notebooks/taiwan_mrp_control_tower.ipynb):** Full reasoning, DuckDB SQL queries, tables, and embedded charts.
 - **[Excel Planner Workbench](reports/Taiwan_MRP_Control_Tower_Workbench.xlsx):** 11 tabs with live cross-sheet Excel formulas (`COUNTA`, `COUNTIF`, `SUMIF`, `SUM`, `IF`), embedded hero chart, and explicit `Assumptions` tab.
 - **[Excel Macro Planner](reports/MRP_Planner_Macro.xlsm):** one button reruns the 16-week MRP in VBA ([source](vba/modMRP.bas)) and lists shortages (`缺料表`), PO actions and slow-moving stock (`呆滯料`). Change the inputs and run it again. Tests check that its results equal the Python pipeline. If Windows blocks the macro, open the file's Properties and tick **Unblock**.
@@ -105,7 +106,7 @@ In single-seed `2026` baseline, `P3` lifts fill from `92.86%` (`P1`) → `98.37%
 
 ```text
 ├── .github/workflows/    CI tests (ci.yml) and GitHub Pages deployment (pages.yml)
-├── dashboard/            Zero-CDN bilingual EN/繁體中文 Control Tower (index.html, style.css, app.js, data.json)
+├── dashboard/            Zero-CDN bilingual EN/繁體中文 Control Tower (index.html, style.css, app.js, data.json) and daily checklist (workday.*)
 ├── data/
 │   ├── raw/              4 official MOEA CSV snapshots + SHA-256 manifest.json
 │   └── processed/        ERP CSVs, DuckDB database (erp_mrp.duckdb), and summary_kpis.json
@@ -131,7 +132,7 @@ python scripts/generate_figures.py      # 7 figures (300 DPI)
 python scripts/run_notebook.py          # rebuild & execute notebook
 python scripts/build_excel_report.py    # rebuild Excel Planner Workbench
 python scripts/build_vba_workbook.py --run   # rebuild the macro workbook and run it (Windows + Excel)
-python scripts/build_dashboard.py       # rebuild dashboard/data.json
+python scripts/build_dashboard.py       # rebuild dashboard/data.json and workday-data.js
 ```
 
 ## 繁體中文摘要

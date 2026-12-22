@@ -1,4 +1,4 @@
-"""Build dashboard/data.json from reports/tables and data/processed/summary_kpis.json."""
+"""Build dashboard/data.json and dashboard/workday-data.js from reports/tables and data/processed/summary_kpis.json."""
 from __future__ import annotations
 
 import json
@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 TABLES = ROOT / "reports" / "tables"
 PROC = ROOT / "data" / "processed"
 OUT_JSON = ROOT / "dashboard" / "data.json"
+OUT_WORKDAY = ROOT / "dashboard" / "workday-data.js"
+WORKDAY_PART = "RM-PCB-001"  # has both covered and short weeks, so the bar chart shows both
 
 
 def _records(df: pd.DataFrame) -> list[dict]:
@@ -122,5 +124,28 @@ def build_dashboard_data() -> Path:
     return OUT_JSON
 
 
+def build_workday_data() -> Path:
+    """Numbers shown on dashboard/workday.html. A script file, so the page also opens straight from disk."""
+    k = json.loads((PROC / "summary_kpis.json").read_text(encoding="utf-8"))
+    n = k["mrp"]["action_counts"]
+    grid = pd.read_csv(TABLES / "04_mrp_weekly_grid.csv")
+    part = grid[grid["item_id"] == WORKDAY_PART].sort_values("week")
+    balance = part["beginning_oh"].iloc[0] + (part["scheduled_receipts"] - part["gross_req"]).cumsum()
+    data = {
+        "bom_lines": k["erp_counts"]["bom_edges"], "open_pos": k["erp_counts"]["open_pos"],
+        "parts": k["erp_counts"]["purchased_components"], "weeks": len(part),
+        "short_parts": k["mrp"]["items_with_shortage_no_plan"], "actions": k["mrp"]["total_action_messages"],
+        "new_po": n["PAST_DUE_NEW_PO"] + n["NEW_PO_RELEASE"], "pull_in": n["PULL_IN_EXPEDITE"],
+        "push_out": n["PUSH_OUT"], "cancel": n["CANCEL_PO"],
+        "full_ctb_pct": k["ctb_toc_throughput"]["full_ctb_wo_rate_pct"], "slow_pct": k["eo"]["slob_180d_share_pct"],
+        "otd_pct": k["supplier_and_ss"]["overall_otd_pct"],
+        "balance_part": WORKDAY_PART, "balance": [round(v) for v in balance],
+    }
+    OUT_WORKDAY.write_text("window.WORKDAY = " + json.dumps(data) + ";\n", encoding="utf-8")
+    print(f"Saved {OUT_WORKDAY.relative_to(ROOT)}")
+    return OUT_WORKDAY
+
+
 if __name__ == "__main__":
     build_dashboard_data()
+    build_workday_data()
